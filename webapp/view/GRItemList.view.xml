@@ -1,0 +1,72 @@
+<mvc:View
+    controllerName="managephysicalinventorycount.controller.GRItemList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:l="sap.ui.layout">
+
+    <m:Page title="Goods Receipt for Purchasing Document">
+        <m:content>
+            <l:VerticalLayout width="100%" style="padding-bottom: 80px;">
+                <m:VBox class="sapUiSmallMargin">
+
+                    <m:Table
+                        items="{list>/items}"
+                        mode="SingleSelectMaster"
+                        itemPress="onItemPress">
+
+                        <m:columns>
+                            <m:Column>
+                                <m:Text text="Item"/>
+                            </m:Column>
+                            <m:Column>
+                                <m:Text text="Material"/>
+                            </m:Column>
+                            <m:Column>
+                                <m:Text text="Open Qty"/>
+                            </m:Column>
+                            <m:Column>
+                                <m:Text text="Rec. Qty"/>
+                            </m:Column>
+                            <m:Column>
+                                <m:Text text="Status"/>
+                            </m:Column>
+                        </m:columns>
+
+                        <m:items>
+                            <m:ColumnListItem type="Active">
+                                <m:cells>
+
+                                    <m:Text text="{list>DeliveryDocumentItem}"/>
+
+                                    <m:Text text="{list>Material}"/>
+
+                                    <m:Text text="{list>OpenQuantity} {list>UnitOfMeasure}"/>
+
+                                    <m:Text text="{list>QuantityInEntryUnit} {list>UnitOfMeasure}"/>
+
+                                    <m:ObjectStatus
+                                        text="{list>status}"
+                                        state="{list>statusState}"/>
+
+                                </m:cells>
+                            </m:ColumnListItem>
+                        </m:items>
+
+                    </m:Table>
+
+                </m:VBox>
+            </l:VerticalLayout>
+        </m:content>
+
+        <m:footer>
+            <m:Toolbar>
+                <m:HBox justifyContent="Center" width="100%">
+                    <m:ToolbarSpacer/>
+                    <m:Button text="Back" press="onBack"/>
+                    <m:Button text="Post" press="onPost" type="Emphasized"/>
+                </m:HBox>
+            </m:Toolbar>
+        </m:footer>
+
+    </m:Page>
+</mvc:View>

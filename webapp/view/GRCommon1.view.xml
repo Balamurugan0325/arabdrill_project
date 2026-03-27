@@ -1,0 +1,201 @@
+<mvc:View
+    controllerName="managephysicalinventorycount.controller.GRCommon1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core">
+
+    <m:Page title="Goods Receipt for Purchasing Document">
+
+        <m:content>
+            <l:VerticalLayout width="100%" style="padding-bottom: 80px;">
+                <m:VBox class="sapUiSmallMargin">
+
+                    <!-- Header Info -->
+                    <m:Text id="LblDoc"/>
+                    <m:Text id="LbCount"/>
+
+                    <m:HBox>
+                        <m:Label text="Item No :" width="150px"/>
+                        <m:Text text="{MMIM_GR4PO_DL_SRV>DeliveryDocumentItem}"/>
+                    </m:HBox>
+
+                    <m:HBox>
+                        <m:Label text="Material :" width="150px"/>
+                        <m:Text text="{MMIM_GR4PO_DL_SRV>Material}"/>
+                    </m:HBox>
+
+                    <m:Text
+                        text="{MMIM_GR4PO_DL_SRV>MaterialName}"
+                        class="sapUiTinyMarginTop"/>
+
+                    <m:MessageStrip
+                        id="distributionInfoStrip"
+                        text=""
+                        type="Success"
+                        showIcon="true"
+                        class="sapUiTinyMarginTop"
+                        visible="false">
+                        <m:link>
+                            <m:Link text="View Details" press="onViewDistributionDetails"/>
+                        </m:link>
+                    </m:MessageStrip>
+
+                    <!-- ✅ FIX 2: Supplier and Plant always visible (no scan condition) -->
+                    <m:HBox>
+                        <m:Label text="Supplier :" width="150px"/>
+                        <m:Text text="{ui>/supplierName}"/>
+                    </m:HBox>
+
+                    <m:HBox>
+                        <m:Label text="Plant :" width="150px"/>
+                        <m:Text text="{MMIM_GR4PO_DL_SRV>Plant} - {MMIM_GR4PO_DL_SRV>PlantName}"/>
+                    </m:HBox>
+
+                    <!-- ✅ FIX 2: All fields always visible - no scanStatus condition -->
+                    <m:HBox>
+                        <m:Label text="Open Quantity :" width="150px"/>
+                        <m:Text text="{MMIM_GR4PO_DL_SRV>OpenQuantity} {MMIM_GR4PO_DL_SRV>UnitOfMeasure}"/>
+                    </m:HBox>
+
+                    <m:HBox>
+                        <m:Label text="Ordered :" width="150px"/>
+                        <m:Text text="{MMIM_GR4PO_DL_SRV>OrderedQuantity} {MMIM_GR4PO_DL_SRV>UnitOfMeasure}"/>
+                    </m:HBox>
+
+                    <m:HBox justifyContent="SpaceBetween" class="sapUiTinyMarginTop">
+                        <m:VBox width="48%">
+                            <m:Label text="Delivered"/>
+                            <m:HBox alignItems="Center">
+                                <m:Input
+                                    id="inpDeliveredQty"
+                                    value="{MMIM_GR4PO_DL_SRV>QuantityInEntryUnit}"
+                                    liveChange="onDeliveredQtyChange"
+                                    type="Number"
+                                    width="100px"/>
+                                <m:Text
+                                    text="{MMIM_GR4PO_DL_SRV>EntryUnit}"
+                                    class="sapUiTinyMarginBegin"/>
+                            </m:HBox>
+                        </m:VBox>
+
+                        <m:VBox width="48%" visible="{= ${ui>/hasDistribution} !== true }">
+                            <m:Label text="Storage Location"/>
+                            <m:Input
+                                showValueHelp="true"
+                                valueHelpRequest="onStoreLocHelp"
+                                value="{
+                                    parts: [
+                                        { path: 'MMIM_GR4PO_DL_SRV>StorageLocation' },
+                                        { path: 'MMIM_GR4PO_DL_SRV>StorageLocationName' }
+                                    ],
+                                    formatter: '.formatStorLoc'
+                                }"/>
+                        </m:VBox>
+                    </m:HBox>
+
+                    <!-- Storage Bin and Stock Type -->
+                    <m:HBox
+                        justifyContent="SpaceBetween"
+                        class="sapUiTinyMarginTop"
+                        visible="{= ${ui>/hasDistribution} !== true }">
+
+                        <m:VBox width="48%">
+                            <m:Label text="Storage Bin"/>
+                            <m:Input
+                                value="{MMIM_GR4PO_DL_SRV>WarehouseStorageBin}"
+                                editable="false"/>
+                        </m:VBox>
+
+                        <m:VBox width="48%">
+                            <m:Label text="Stock Type"/>
+                            <m:Input
+                                value="{MMIM_GR4PO_DL_SRV>StockTypeName}"
+                                showValueHelp="true"
+                                valueHelpRequest="onStockTypeValueHelp"
+                                editable="true"/>
+                        </m:VBox>
+                    </m:HBox>
+
+                    <!-- Batch fields - visible only when batch managed -->
+                    <m:HBox
+                        justifyContent="SpaceBetween"
+                        class="sapUiTinyMarginTop"
+                        visible="{= ${ui>/hasDistribution} !== true &amp;&amp; ${MMIM_GR4PO_DL_SRV>ControlOfBatchTableField} !== '00000' }">
+
+                        <m:VBox width="48%">
+                            <m:Label text="Batch"/>
+                            <m:Input
+                                id="inpBatch"
+                                value="{MMIM_GR4PO_DL_SRV>Batch}"
+                                showValueHelp="true"
+                                valueHelpRequest="onBatchValueHelp"
+                                change="onBatchChange"/>
+                            <m:Button
+                                text="Auto Create"
+                                type="Transparent"
+                                class="sapUiTinyMarginBegin"
+                                press="onBatchAutoCreate"/>
+                        </m:VBox>
+
+                        <m:VBox width="48%">
+                            <m:Label text="Supplier Batch"/>
+                            <m:Input
+                                value="{MMIM_GR4PO_DL_SRV>BatchBySupplier}"
+                                showValueHelp="true"
+                                valueHelpRequest="onSupplierBatchValueHelp"/>
+                        </m:VBox>
+                    </m:HBox>
+
+                    <!-- Production Date / Shelf Life -->
+                    <m:HBox
+                        justifyContent="SpaceBetween"
+                        class="sapUiTinyMarginTop"
+                        visible="{= ${ui>/hasDistribution} !== true &amp;&amp; ${MMIM_GR4PO_DL_SRV>ControlOfBatchTableField} !== '00000' }">
+
+                        <m:VBox width="48%">
+                            <m:Label text="Production Date" required="true"/>
+                            <m:DatePicker
+                                value="{
+                                    path: 'MMIM_GR4PO_DL_SRV>ManufactureDate',
+                                    type: 'sap.ui.model.type.Date',
+                                    formatOptions: { pattern: 'yyyy-MM-dd' }
+                                }"
+                                change="onManufactureDateChange"/>
+                        </m:VBox>
+
+                        <m:VBox width="48%">
+                            <m:Label text="Shelf Life Exp. Date"/>
+                            <m:DatePicker
+                                editable="false"
+                                value="{
+                                    path: 'MMIM_GR4PO_DL_SRV>ShelfLifeExpirationDate',
+                                    type: 'sap.ui.model.type.Date',
+                                    formatOptions: { pattern: 'yyyy-MM-dd' }
+                                }"/>
+                        </m:VBox>
+                    </m:HBox>
+
+                </m:VBox>
+            </l:VerticalLayout>
+        </m:content>
+
+        <!-- Fixed Footer -->
+        <m:footer>
+            <m:Toolbar>
+                <m:HBox justifyContent="Center" width="100%">
+                    <m:Button text="Back" press="onBack"/>
+                    <m:Button
+                        id="btnDistribution"
+                        text="Dist."
+                        icon="sap-icon://add"
+                        type="Default"
+                        press="onOpenDistribution"/>
+                    <m:Button text="List" press="onList"/>
+                    <!-- <m:Button text="Post" press="onPost" type="Emphasized"/> -->
+                    <m:Button text="Next" press="onNext"/>
+                </m:HBox>
+            </m:Toolbar>
+        </m:footer>
+    </m:Page>
+</mvc:View>

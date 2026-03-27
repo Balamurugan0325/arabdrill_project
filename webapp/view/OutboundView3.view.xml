@@ -1,0 +1,103 @@
+<mvc:View controllerName="managephysicalinventorycount.controller.OutboundView3"
+          xmlns:mvc="sap.ui.core.mvc"
+          xmlns="sap.m">
+
+          <Page id="idPage4" title="GI Outbound Delivery">
+             <content>
+                <VBox justifyContent="Center" alignItems="Center" class="sapUiMediumMarginTop">
+                   <!-- <Label
+        id="lblDelivery"
+        class="sapUiTinyMarginBottom"
+        wrapping="true" /> -->
+
+    <Table
+        id="Table"
+        width="100%"
+        items="{/}"
+        inset="false"
+        growing="true"
+        growingScrollToLoad="true">
+        <headerToolbar>
+          <Toolbar>
+            <Label
+        id="lblDelivery"
+        class="sapUiTinyMarginBottom"
+        wrapping="true" />
+        <ToolbarSpacer />
+        <!-- <Button
+                    text="Back"
+                    type="Back"
+                    press="onBack"/> -->
+          </Toolbar>
+        </headerToolbar>
+
+                    <columns>
+                        <Column minScreenWidth="Phone">
+                            <Text text="Item"/>
+                        </Column>
+
+                        <Column minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Material"/>
+                        </Column>
+
+                        <Column minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Batch"/>
+                        </Column>
+
+                        <Column minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Pick Qty"/>
+                        </Column>
+
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Status"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem
+                            type="Navigation"
+                            press="onClick">
+
+                            <cells>
+                                <Text text="{Item}"/>
+                                <Text text="{Material}"/>
+                                <Text text="{Batch}"/>
+                                <Text text="{PickQuantity}"/>
+                                <ObjectStatus
+                                    text="{Status}"
+                                    state="Success"/>
+                            </cells>
+
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+                </VBox>
+             </content>
+             <footer>
+            <Toolbar>
+                <ToolbarSpacer/>
+
+                <Button
+                    text="Back"
+                    type="Back"
+                    press="onBack"/>
+
+                <!-- <Button
+                    text="Menu"
+                    type="Ghost"
+                    press="onMenu"/>
+
+                <Button
+                    text="Save"
+                    type="Emphasized"
+                    enabled="false"
+                    id="btnSave"
+                    press="onSave"/> -->
+
+                <ToolbarSpacer/>
+            </Toolbar>
+        </footer>
+          </Page>
+          
+</mvc:View>

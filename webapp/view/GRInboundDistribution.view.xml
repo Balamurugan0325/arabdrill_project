@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View
+  controllerName="managephysicalinventorycount.controller.GRInboundDistribution"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:m="sap.m"
+  xmlns:l="sap.ui.layout"
+  xmlns:core="sap.ui.core">
+
+  <m:Page
+    title="GR Distribution – Inbound Delivery"
+    showNavButton="true"
+    navButtonPress="onBack"
+    showFooter="true"
+    busy="{inboundDist>/busy}">
+
+    <m:content>
+      <l:VerticalLayout width="100%" class="sapUiContentPadding">
+        <m:VBox class="sapUiSmallMargin">
+
+          <!-- ═══════════════════════════════════════════════════════ -->
+          <!-- HEADER — fixed item-level info                         -->
+          <!-- ═══════════════════════════════════════════════════════ -->
+          <m:HBox>
+            <m:Label text="Inbound Delivery :" width="160px"/>
+            <m:Text text="{inboundDist>/header/InboundDlv}"/>
+          </m:HBox>
+          <m:HBox class="sapUiTinyMarginTop">
+            <m:Label text="Item No :" width="160px"/>
+            <m:Text text="{inboundDist>/header/Inbounditem}"/>
+          </m:HBox>
+          <m:HBox class="sapUiTinyMarginTop">
+            <m:Label text="Material :" width="160px"/>
+            <m:Text text="{inboundDist>/header/Material}"/>
+          </m:HBox>
+          <m:Text text="{inboundDist>/header/MaterialName}" class="sapUiTinyMarginTop"/>
+          <m:HBox class="sapUiTinyMarginTop">
+            <m:Label text="Purchase Order :" width="160px"/>
+            <m:Text text="{inboundDist>/header/Purchaseorder}"/>
+          </m:HBox>
+
+          <!-- Header quantities -->
+          <m:HBox class="sapUiTinyMarginTop" alignItems="Center">
+            <m:Label text="Item Open Quantity :" width="160px"/>
+            <m:Text text="{inboundDist>/header/Openquantity}"/>
+            <m:Text text="{inboundDist>/header/Uom}" class="sapUiTinyMarginBegin"/>
+          </m:HBox>
+          <m:HBox class="sapUiTinyMarginTop" alignItems="Center">
+            <m:Label text="PO Quantity:" width="160px"/>
+            <m:Text text="{inboundDist>/header/OrderQuantity}"/>
+            <m:Text text="{inboundDist>/header/Uom}" class="sapUiTinyMarginBegin"/>
+          </m:HBox>
+
+          <!-- Running total across all splits -->
+          <m:HBox class="sapUiTinyMarginTop" alignItems="Center">
+            <m:Label text="Total Received :" width="160px"/>
+            <m:Text text="{
+              path: 'inboundDist>/splits',
+              formatter: '.formatTotalReceivingQty'
+            }"/>
+            <m:Text text="{inboundDist>/header/Uom}" class="sapUiTinyMarginBegin"/>
+          </m:HBox>
+
+          <!-- ═══════════════════════════════════════════════════════ -->
+          <!-- SPLITS LIST                                             -->
+          <!-- ═══════════════════════════════════════════════════════ -->
+          <m:List
+            id="splitList"
+            backgroundDesign="Transparent"
+            items="{
+              path: 'inboundDist>/splits',
+              templateShareable: false
+            }"
+            noDataText="No splits yet. Tap '+ Add Split'."
+            class="sapUiSmallMarginTop"
+            inset="false">
+
+            <m:CustomListItem
+              type="Inactive"
+              class="sapUiNoContentPadding"
+              visible="{= ${inboundDist>_isRemoved} !== true }">
+
+              <m:Panel
+                headerText="{
+                  path: 'inboundDist>_idx',
+                  formatter: '.formatSplitTitleByIndex'
+                }"
+                expandable="false"
+                expanded="true"
+                class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+
+                <m:content>
+                  <m:VBox class="sapUiSmallMargin">
+
+                    <!-- ═══════════════════════════════════════════════ -->
+                    <!-- ROW 1: Subitem No | Delivery Quantity           -->
+                    <!-- ═══════════════════════════════════════════════ -->
+                    <m:HBox justifyContent="SpaceBetween" class="sapUiTinyMarginTop" alignItems="End">
+
+                      <!-- Subitem No — read-only, bound to BatchItem -->
+                      <m:VBox width="48%">
+                        <m:Label text="Subitem No"/>
+                        <m:Input
+                          value="{inboundDist>BatchItem}"
+                          editable="false"
+                          width="100%"
+                          placeholder="—"/>
+                      </m:VBox>
+
+                      <!-- Delivery Quantity -->
+                      <m:VBox width="48%">
+                        <m:Label text="Delivery Quantity" required="true"/>
+                        <m:HBox alignItems="Center">
+                          <m:Input
+                            type="Number"
+                            value="{inboundDist>DeliveryQuantity}"
+                            width="130px"
+                            editable="false"
+                            liveChange="onDeliveryQtyChange"
+                            placeholder="0"/>
+                          <m:Text text="{inboundDist>/header/Uom}" class="sapUiTinyMarginBegin"/>
+                        </m:HBox>
+                      </m:VBox>
+
+                    </m:HBox>
+
+                    <!-- ═══════════════════════════════════════════════ -->
+                    <!-- ROW 2: Split Open Quantity | Receiving Quantity -->
+                    <!-- ═══════════════════════════════════════════════ -->
+                    <m:HBox justifyContent="SpaceBetween" class="sapUiTinyMarginTop" alignItems="End">
+
+                      <!-- Split Open Quantity -->
+                      <m:VBox width="48%">
+                        <m:Label text="Split Open Quantity"/>
+                        <m:HBox alignItems="Center">
+                          <m:Input
+                            type="Number"
+                            value="{inboundDist>OpenQuantity}"
+                            width="130px"
+                            editable="false"
+                            placeholder="0"/>
+                          <m:Text text="{inboundDist>/header/Uom}" class="sapUiTinyMarginBegin"/>
+                        </m:HBox>
+                      </m:VBox>
+
+                      <!-- Receiving Quantity -->
+                      <m:VBox width="48%">
+                        <m:Label text="Receiving Quantity" required="true"/>
+                        <m:HBox alignItems="Center">
+                          <m:Input
+                              type="Number"
+                              value="{inboundDist>ReceivingQuantity}"
+                              width="130px"
+                              editable="true"
+                              liveChange="onReceivingQtyChange"
+                              placeholder="0"/>
+                          <m:Text text="{inboundDist>/header/Uom}" class="sapUiTinyMarginBegin"/>
+                        </m:HBox>
+                      </m:VBox>
+
+                    </m:HBox>
+
+                    <!-- ═══════════════════════════════════════════════ -->
+                    <!-- Storage Location — full width                  -->
+                    <!-- ═══════════════════════════════════════════════ -->
+                    <m:HBox class="sapUiTinyMarginTop">
+                      <m:VBox width="100%">
+                        <m:Label text="Storage Location"/>
+                        <m:Input
+                          value="{
+                            parts: [
+                              { path: 'inboundDist>Storagelocation' },
+                              { path: 'inboundDist>StoragelocationName' }
+                            ],
+                            formatter: '.formatStorLoc'
+                          }"
+                          editable="true"
+                          showValueHelp="true"
+                          valueHelpRequest="onStorageLocationVH"
+                          placeholder="Select storage location"/>
+                      </m:VBox>
+                    </m:HBox>
+
+                    <!-- ═══════════════════════════════════════════════ -->
+                    <!-- BATCH SECTION — only when batch-managed        -->
+                    <!-- ═══════════════════════════════════════════════ -->
+                    <m:VBox
+                      visible="{= ${inboundDist>/header/Batchmanaged} === true }"
+                      class="sapUiTinyMarginTop">
+
+                      <!-- Production Date | Shelf Life Expiry -->
+                      <m:HBox justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
+                        <m:VBox width="48%">
+                          <m:Label text="Production Date" required="true"/>
+                          <m:DatePicker
+                            value="{inboundDist>ProductionDate}"
+                            valueFormat="yyyy-MM-dd"
+                            displayFormat="dd.MM.yyyy"
+                            editable="{= !${inboundDist>_isExisting} }"
+                            change="onProductionDateChange"/>
+                        </m:VBox>
+                        <m:VBox width="48%">
+                          <m:Label text="Shelf Life Expiry"/>
+                          <m:DatePicker
+                            value="{inboundDist>ExpiryDate}"
+                            valueFormat="yyyy-MM-dd"
+                            displayFormat="dd.MM.yyyy"
+                            editable="false"
+                            change="onExpiryDateChange"/>
+                        </m:VBox>
+                      </m:HBox>
+
+                      <!-- Batch | Supplier Batch -->
+                      <m:HBox justifyContent="SpaceBetween" class="sapUiTinyMarginTop">
+
+                        <!-- Batch input + Auto Create stacked vertically -->
+                        <m:VBox width="55%">
+                          <m:Label text="Batch"/>
+                          <m:Input
+                            value="{inboundDist>Batch}"
+                            editable="{= !${inboundDist>_isExisting} }"
+                            width="100%"
+                            placeholder="Select / Enter"
+                            showValueHelp="{= !${inboundDist>_isExisting} }"
+                            valueHelpRequest="onBatchVH"
+                            change="onBatchChange"/>
+                          <m:Button
+                            text="Auto Create"
+                            type="Emphasized"
+                            press="onBatchAutoCreate"
+                            width="100%"
+                            visible="{= !${inboundDist>_isExisting} }"
+                            class="sapUiTinyMarginTop"/>
+                        </m:VBox>
+
+                        <!-- Supplier Batch -->
+                        <m:VBox width="42%">
+                          <m:Label text="Supplier Batch"/>
+                          <m:Input
+                            value="{inboundDist>Supplierbatch}"
+                            editable="true"
+                            showValueHelp="true"
+                            valueHelpRequest="onSupplierBatchVH"
+                            placeholder="Select / Enter"/>
+                        </m:VBox>
+
+                      </m:HBox>
+
+                    </m:VBox>
+                    <!-- end batch section -->
+
+                    <!-- Remove Split button:
+                         Hidden when header Splitindicator = true
+                         OR when this split's GRPostedIndicator = true (GR already posted for this subitem) -->
+                    <m:HBox
+                      class="sapUiSmallMarginTop"
+                      visible="{= ${inboundDist>/header/Splitindicator} !== true &amp;&amp; ${inboundDist>GRPopstedIndicator} !== true }">
+                      <m:Button
+                        text="Remove Split"
+                        icon="sap-icon://decline"
+                        press="onRemoveSplit"/>
+                    </m:HBox>
+
+                  </m:VBox>
+                </m:content>
+              </m:Panel>
+            </m:CustomListItem>
+
+          </m:List>
+
+        </m:VBox>
+      </l:VerticalLayout>
+    </m:content>
+
+    <m:footer>
+      <m:Toolbar>
+        <m:ToolbarSpacer/>
+        <m:Button
+          text="Add Split"
+          type="Emphasized"
+          icon="sap-icon://add"
+          press="onAddSplit"
+          visible="{= ${inboundDist>/header/Splitindicator} !== true }"/>
+        <m:Button
+          text="Save"
+          type="Accept"
+          icon="sap-icon://save"
+          press="onSave"/>
+        <m:Button
+          text="Back to Item"
+          icon="sap-icon://nav-back"
+          press="onBack"/>
+        <m:ToolbarSpacer/>
+      </m:Toolbar>
+    </m:footer>
+
+  </m:Page>
+</mvc:View>

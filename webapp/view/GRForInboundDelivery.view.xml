@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:l="sap.ui.layout"
+    controllerName="managephysicalinventorycount.controller.GRForInboundDelivery">
+
+    <m:Page title="Goods Receipt for Inbound Delivery">
+        <m:content>
+            <l:VerticalLayout width="100%" style="padding-bottom: 80px;">
+                <m:VBox class="sapUiSmallMargin">
+
+                    <m:HBox alignItems="Center">
+                        <m:Label text="Inbound Delivery :" width="130px"/>
+                        <m:Input
+                            id="inpDel"
+                            width="130px"
+                            liveChange="onInboundLiveChange"/>
+                    </m:HBox>
+
+                    <m:VBox
+                        class="sapUiSmallMarginTop"
+                        visible="{header>/visible}">
+
+                        <m:HBox alignItems="Center">
+                            <m:Label text="Vendor Name :" width="130px"/>
+                            <m:Text text="{header>/Vendorname}"/>
+                        </m:HBox>
+
+                        <m:HBox alignItems="Center" class="sapUiTinyMarginTop">
+                            <m:Label text="Bill of Lading :" width="130px"/>
+                            <m:Input
+                                id="inpBillOfLading"
+                                value="{header>/Billoflading}"
+                                width="130px"/>
+                        </m:HBox>
+
+                        <m:HBox alignItems="Center" class="sapUiTinyMarginTop">
+                            <m:Label text="Delivery Note :" width="130px"/>
+                            <m:Input
+                                id="inpDeliveryNote"
+                                value="{header>/Deliverynote}"
+                                width="130px"/>
+                        </m:HBox>
+
+                        <m:HBox alignItems="Center" class="sapUiTinyMarginTop">
+                            <m:Label text="Document Date :" width="130px" required="true"/>
+                            <m:DatePicker
+                                id="dpDocumentDate"
+                                value="{header>/Documentdate}"
+                                displayFormat="dd-MM-yyyy"
+                                valueFormat="dd-MM-yyyy"
+                                width="130px"/>
+                        </m:HBox>
+
+                        <m:HBox alignItems="Center" class="sapUiTinyMarginTop">
+                            <m:Label text="Posting Date :" width="130px" required="true"/>
+                            <m:DatePicker
+                                id="dpPostingDate"
+                                value="{header>/Postingdate}"
+                                displayFormat="dd-MM-yyyy"
+                                valueFormat="dd-MM-yyyy"
+                                width="130px"/>
+                        </m:HBox>
+
+                    </m:VBox>
+
+                </m:VBox>
+            </l:VerticalLayout>
+        </m:content>
+
+        <m:footer>
+            <m:Toolbar>
+                <m:HBox justifyContent="Center" width="100%">
+                    <m:ToolbarSpacer/>
+                    <m:HBox>
+                        <m:Button text="Back" press="prePage"/>
+                        <!-- <m:Button text="Next" press="nxtPage"/> -->
+                        <m:Button text="List" press="onList"/>
+                        <m:Button text="Scan" press="onScan"/>
+                    </m:HBox>
+                </m:HBox>
+            </m:Toolbar>
+        </m:footer>
+
+    </m:Page>
+</mvc:View>

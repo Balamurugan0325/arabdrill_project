@@ -1,0 +1,54 @@
+<mvc:View xmlns:tnt="sap.tnt" controllerName="managephysicalinventorycount.controller.PhyInvDocStBin"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m">
+
+    <Page id="page5" title="Manage Physical Inventory Count">
+        <content>
+          <VBox
+                width="100%"
+                height="100%"
+                justifyContent="Start"
+                alignItems="Stretch"
+                class="sapUiSmallMargin">
+
+               <f:SimpleForm
+                        layout="ResponsiveGridLayout"
+                        editable="false"
+                        width="100%"
+                        backgroundDesign="Transparent"
+                        maxContainerCols="1"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        emptySpanXL="0"
+                        emptySpanL="0"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1"
+                        columnsS="1">
+
+                  <Label text="PI Doc No" />
+                  <Text id="idDoc" />
+
+                  <Label text="Storage Bin" />
+                  <Input id="idSBin" width="8rem" liveChange="onBinLiveChange" />
+
+                  </f:SimpleForm>
+
+          </VBox>
+        </content>
+        <footer>
+          <Bar>
+            <contentMiddle>
+                  <Button id="btnBack" text="Back" type="Ghost" press="onBack" ></Button>
+                  <!-- <Button id="btnNew" text="Next" type="Ghost" press="toNewItem" class="sapUiTinyMarginBeginEnd" /> -->
+                  <Button id="btnList" text="List" type="Ghost" press="onList" class="sapUiTinyMarginBegin" />
+            </contentMiddle>
+          </Bar>
+        </footer>
+    </Page>
+</mvc:View>

@@ -1,0 +1,93 @@
+<mvc:View controllerName="managephysicalinventorycount.controller.RESView3"
+          xmlns:mvc="sap.ui.core.mvc"
+          xmlns="sap.m">
+
+          <Page id="idPage4" title="GI Reservation">
+             <content>
+                <VBox justifyContent="Center" alignItems="Center" class="sapUiMediumMarginTop">
+                   <Table
+                    id="Table"
+                    width="100%"
+                    inset="false"
+                    items="{view3>/items}"
+                    growing="true"
+                    growingScrollToLoad="true">
+
+                    <headerToolbar>
+                        <Toolbar>
+                            <Label id="ResCount"
+                        text="0 Items" />
+                            <ToolbarSpacer/>
+                        </Toolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column minScreenWidth="Phone">
+                            <Text text="Item"/>
+                        </Column>
+
+                        <Column minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Material"/>
+                        </Column>
+
+                        <Column minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Batch"/>
+                        </Column>
+
+                        <Column minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Pick Qty"/>
+                        </Column>
+
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Status"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem
+                            type="Navigation"
+                            press="onClick">
+
+                            <cells>
+                                <Text text="{view3>Item}"/>
+                                <Text text="{view3>Material}"/>
+                                <Text text="{view3>Batch}"/>
+                                <Text text="{view3>PickQuantity}"/>
+                                <ObjectStatus
+                                    text="{view3>Status}"
+                                    state="Success"/>
+                            </cells>
+
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+                </VBox>
+             </content>
+             <footer>
+            <Toolbar>
+                <ToolbarSpacer/>
+
+                <Button
+                    text="Back"
+                    type="Back"
+                    press="onBack"/>
+
+                <!-- <Button
+                    text="Menu"
+                    type="Ghost"
+                    press="onMenu"/>
+
+                <Button
+                    text="Save"
+                    type="Emphasized"
+                    enabled="false"
+                    id="btnSave"
+                    press="onSave"/> -->
+
+                <ToolbarSpacer/>
+            </Toolbar>
+        </footer>
+          </Page>
+          
+</mvc:View>

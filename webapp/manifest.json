@@ -1,0 +1,679 @@
+{
+  "_version": "1.48.0",
+  "sap.app": {
+    "id": "managephysicalinventorycount",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.6",
+      "toolsId": "11f45f61-9510-4968-b478-e8a8e565fe09"
+    },
+    "dataSources": {
+      "UI_PI_MANAGE_COUNT_V2_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='UI_PI_MANAGE_COUNT_V2_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/mainService/UI_PI_MANAGE_COUNT_V2_VAN.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/UI_PI_MANAGE_COUNT_V2/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "UI_PI_MANAGE_COUNT_V2_VAN"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "MMIM_GR4PO_DL_ANNO_MDL": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='MMIM_GR4PO_DL_ANNO_MDL',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/MMIM_GR4PO_DL_SRV/MMIM_GR4PO_DL_ANNO_MDL.xml"
+        }
+      },
+      "LO_VCHCLF_ANNO_MDL": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='LO_VCHCLF_ANNO_MDL',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/MMIM_GR4PO_DL_SRV/LO_VCHCLF_ANNO_MDL.xml"
+        }
+      },
+      "MMIM_GR4PO_DL_SRV": {
+        "uri": "/sap/opu/odata/sap/MMIM_GR4PO_DL_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "MMIM_GR4PO_DL_ANNO_MDL",
+            "LO_VCHCLF_ANNO_MDL"
+          ],
+          "localUri": "localService/MMIM_GR4PO_DL_SRV/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "MMIM_MATERIAL_DATA_ANNO_MDL": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='MMIM_MATERIAL_DATA_ANNO_MDL',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/MMIM_MATERIAL_DATA_SRV/MMIM_MATERIAL_DATA_ANNO_MDL.xml"
+        }
+      },
+      "MMIM_MATERIAL_DATA_SRV": {
+        "uri": "/sap/opu/odata/sap/MMIM_MATERIAL_DATA_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "MMIM_MATERIAL_DATA_ANNO_MDL"
+          ],
+          "localUri": "localService/MMIM_MATERIAL_DATA_SRV/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZSB_OUTBOUNDDELIVERY_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZSB_OUTBOUNDDELIVERY_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/ZSB_OUTBOUNDDELIVERY/ZSB_OUTBOUNDDELIVERY_VAN.xml"
+        }
+      },
+      "ZSB_OUTBOUNDDELIVERY": {
+        "uri": "/sap/opu/odata/sap/ZSB_OUTBOUNDDELIVERY/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZSB_OUTBOUNDDELIVERY_VAN"
+          ],
+          "localUri": "localService/ZSB_OUTBOUNDDELIVERY/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZUI_RESERVATIONLIST_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZUI_RESERVATIONLIST_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/ZUI_RESERVATIONLIST/ZUI_RESERVATIONLIST_VAN.xml"
+        }
+      },
+      "ZUI_RESERVATIONLIST": {
+        "uri": "/sap/opu/odata/sap/ZUI_RESERVATIONLIST/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZUI_RESERVATIONLIST_VAN"
+          ],
+          "localUri": "localService/ZUI_RESERVATIONLIST/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZSB_SBINALLOCATION_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZSB_SBINALLOCATION_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/ZSB_SBINALLOCATION/ZSB_SBINALLOCATION_VAN.xml"
+        }
+      },
+      "ZSB_SBINALLOCATION": {
+        "uri": "/sap/opu/odata/sap/ZSB_SBINALLOCATION/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZSB_SBINALLOCATION_VAN"
+          ],
+          "localUri": "localService/ZSB_SBINALLOCATION/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZUI_PHYSICALINVENTORY_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZUI_PHYSICALINVENTORY_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/ZUI_PHYSICALINVENTORY/ZUI_PHYSICALINVENTORY_VAN.xml"
+        }
+      },
+      "ZUI_PHYSICALINVENTORY": {
+        "uri": "/sap/opu/odata/sap/ZUI_PHYSICALINVENTORY/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZUI_PHYSICALINVENTORY_VAN"
+          ],
+          "localUri": "localService/ZUI_PHYSICALINVENTORY/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZSB_IM_APPACCESS": {
+        "uri": "/sap/opu/odata/sap/ZSB_IM_APPACCESS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/ZSB_IM_APPACCESS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZSB_GRINBOUND_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZSB_GRINBOUND_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/ZSB_GRINBOUND/ZSB_GRINBOUND_VAN.xml"
+        }
+      },
+      "ZSB_GRINBOUND": {
+        "uri": "/sap/opu/odata/sap/ZSB_GRINBOUND/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZSB_GRINBOUND_VAN"
+          ],
+          "localUri": "localService/ZSB_GRINBOUND/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZSB_STOCK_AVAIL_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZSB_STOCK_AVAIL_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/ZSB_STOCK_AVAIL/ZSB_STOCK_AVAIL_VAN.xml"
+        }
+      },
+      "ZSB_STOCK_AVAIL": {
+        "uri": "/sap/opu/odata/sap/ZSB_STOCK_AVAIL/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZSB_STOCK_AVAIL_VAN"
+          ],
+          "localUri": "localService/ZSB_STOCK_AVAIL/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.108.45",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "managephysicalinventorycount.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+      "MMIM_GR4PO_DL_SRV": {
+        "dataSource": "MMIM_GR4PO_DL_SRV",
+        "preload": true,
+        "settings": {}
+      },
+      "MMIM_MATERIAL_DATA_SRV": {
+        "dataSource": "MMIM_MATERIAL_DATA_SRV",
+        "preload": true,
+        "settings": {}
+      },
+      "ZSB_OUTBOUNDDELIVERY": {
+        "dataSource": "ZSB_OUTBOUNDDELIVERY",
+        "preload": true,
+        "settings": {}
+      },
+      "ZUI_RESERVATIONLIST": {
+        "dataSource": "ZUI_RESERVATIONLIST",
+        "preload": true,
+        "settings": {}
+      },
+      "ZSB_SBINALLOCATION": {
+        "dataSource": "ZSB_SBINALLOCATION",
+        "preload": true,
+        "settings": {}
+      },
+      "ZUI_PHYSICALINVENTORY": {
+        "dataSource": "ZUI_PHYSICALINVENTORY",
+        "preload": true,
+        "settings": {}
+      },
+      "ZSB_IM_APPACCESS": {
+        "dataSource": "ZSB_IM_APPACCESS",
+        "preload": true,
+        "settings": {}
+      },
+      "ZSB_GRINBOUND": {
+        "dataSource": "ZSB_GRINBOUND",
+        "preload": true,
+        "settings": {}
+      },
+      "ZSB_STOCK_AVAIL": {
+        "dataSource": "ZSB_STOCK_AVAIL",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "managephysicalinventorycount.view",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "RouteView1",
+          "pattern": "Mainmenu",
+          "target": [
+            "TargetView1"
+          ]
+        },
+        {
+          "name": "RouteView2",
+          "pattern": "PhyInvDoc1",
+          "target": [
+            "TargetView2"
+          ]
+        },
+        {
+          "name": "RouteView3",
+          "pattern": "PhyInvDoc2/{doc}/{year}/{bin}",
+          "target": [
+            "TargetView3"
+          ]
+        },
+        {
+          "name": "RouteView4",
+          "pattern": "PhyInvDoc3/{mat}",
+          "target": [
+            "TargetView4"
+          ]
+        },
+        {
+          "name": "RouteView5",
+          "pattern": "GRForInboundDelivery",
+          "target": [
+            "TargetView5"
+          ]
+        },
+        {
+          "name": "RouteView6",
+          "pattern": "PostGRForPurDoc",
+          "target": [
+            "TargetView6"
+          ]
+        },
+        {
+          "name": "GRCommon1",
+          "pattern": "GRCommon1/{doc}/{index}",
+          "target": [
+            "TargetGRCommon1"
+          ]
+        },
+        {
+          "name": "RouteView8",
+          "pattern": "PhyInvDoc4/{doc}/{year}/{bin}",
+          "target": [
+            "TargetView8"
+          ]
+        },
+        {
+          "name": "GRCommon2",
+          "pattern": "GRCommon2/{doc}/{index}",
+          "target": [
+            "TargetGRCommon2"
+          ]
+        },
+        {
+          "name": "GRItemList",
+          "pattern": "GRItemList/{doc}",
+          "target": "GRItemList"
+        },
+        {
+          "name": "GRInboundItemList",
+          "pattern": "GRInboundItemList/{doc}",
+          "target": "GRInboundItemList"
+        },
+        {
+          "name": "RouteMenu",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMenu"
+          ]
+        },
+        {
+          "name": "RouteRESView1",
+          "pattern": "reservation",
+          "target": [
+            "TargetRESView1"
+          ]
+        },
+        {
+          "name": "RouteRESView2",
+          "pattern": "reservation/{reservation}",
+          "target": [
+            "TargetRESView2"
+          ]
+        },
+        {
+          "name": "RouteRESView3",
+          "pattern": "reservationlist",
+          "target": [
+            "TargetRESView3"
+          ]
+        },
+        {
+          "name": "GRDistribution",
+          "pattern": "GRDistribution/{doc}/{index}",
+          "target": "TargetGRDistribution"
+        },
+        {
+          "name": "RouteOBDView1",
+          "pattern": "outbound",
+          "target": [
+            "TargetOBDView1"
+          ]
+        },
+        {
+          "name": "RouteOBDView2",
+          "pattern": "outbound/{outboundid}",
+          "target": [
+            "TargetOBDView2"
+          ]
+        },
+        {
+          "name": "RouteOBDView3",
+          "pattern": "outboundlist",
+          "target": [
+            "TargetOBDView3"
+          ]
+        },
+        {
+          "name": "RouteSBinView",
+          "pattern": "storagebin",
+          "target": [
+            "TargetSBinView"
+          ]
+        },
+        {
+          "name": "RouteStockView",
+          "pattern": "stock",
+          "target": [
+            "TargetStockView"
+          ]
+        },
+        {
+          "name": "RouteCountStBin",
+          "pattern": "CountStBin/{doc}/{year}",
+          "target": [
+            "TargetCountStBin"
+          ]
+        },
+        {
+          "name": "RouteCountSBinList",
+          "pattern": "CountSBinList/{doc}/{year}",
+          "target": [
+            "TargetCountSBinList"
+          ]
+        },
+        {
+          "name": "RouteInboundMatScan",
+          "pattern": "InboundMatScan/{doc}",
+          "target": [
+            "TargetInboundMatScan"
+          ]
+        },
+        {
+          "name": "RouteInboundBatchList",
+          "pattern": "InboundBatchList",
+          "target": [
+            "TargetInboundBatchList"
+          ]
+        },
+        {
+          "name": "GRInboundDistribution",
+          "pattern": "GRInboundDistribution/{doc}/{index}",
+          "target": "GRInboundDistribution"
+        },
+        {
+          "name": "RoutePurchaseMatScan",
+          "pattern": "PurchaseMatScan/{doc}",
+          "target": "TargetPurchaseMatScan"
+        }
+      ],
+      "targets": {
+        "TargetView1": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Main",
+          "viewName": "Main"
+        },
+        "TargetView2": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "PhyInvDoc1",
+          "viewName": "PhyInvDoc1"
+        },
+        "TargetView3": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "PhyInvDoc2",
+          "viewName": "PhyInvDoc2"
+        },
+        "TargetView4": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "PhyInvDoc3",
+          "viewName": "PhyInvDoc3"
+        },
+        "TargetView5": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "GRForInboundDelivery",
+          "viewName": "GRForInboundDelivery"
+        },
+        "TargetView6": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "PostGRForPurDoc",
+          "viewName": "PostGRForPurDoc"
+        },
+        "TargetGRCommon1": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "GRCommon1",
+          "viewName": "GRCommon1"
+        },
+        "TargetView8": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "PhyInvDoc4",
+          "viewName": "PhyInvDoc4"
+        },
+        "TargetGRCommon2": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "GRCommon2",
+          "viewName": "GRCommon2"
+        },
+        "GRItemList": {
+          "viewName": "GRItemList",
+          "viewType": "XML",
+          "viewId": "GRItemList",
+          "viewLevel": 2
+        },
+        "GRInboundItemList": {
+          "viewName": "GRInboundItemList",
+          "viewType": "XML",
+          "viewId": "GRInboundItemList",
+          "viewLevel": 3
+        },
+        "TargetMenu": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Menu",
+          "viewName": "Menu"
+        },
+        "TargetRESView1": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "RESView1",
+          "viewName": "RESView1"
+        },
+        "TargetRESView2": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "RESView2",
+          "viewName": "RESView2"
+        },
+        "TargetRESView3": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "RESView3",
+          "viewName": "RESView3"
+        },
+        "TargetGRDistribution": {
+          "viewType": "XML",
+          "viewName": "GRDistribution",
+          "viewId": "GRDistribution",
+          "viewLevel": 3
+        },
+        "TargetOBDView1": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "OutboundView1",
+          "viewName": "OutboundView1"
+        },
+        "TargetOBDView2": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "OutboundView2",
+          "viewName": "OutboundView2"
+        },
+        "TargetOBDView3": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "OutboundView3",
+          "viewName": "OutboundView3"
+        },
+        "TargetSBinView": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "SBinView",
+          "viewName": "SBinView"
+        },
+        "TargetStockView": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "StockView",
+          "viewName": "StockView"
+        },
+        "TargetCountStBin": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "PhyInvDocStBin",
+          "viewName": "PhyInvDocStBin"
+        },
+        "TargetCountSBinList": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "PhyInvDocSBinList",
+          "viewName": "PhyInvDocSBinList"
+        },
+        "TargetInboundMatScan": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "GRInboundMaterialScan",
+          "viewName": "GRInboundMaterialScan"
+        },
+        "TargetInboundBatchList": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "GRInboundBatchList",
+          "viewName": "GRInboundBatchList"
+        },
+        "GRInboundDistribution": {
+          "viewName": "GRInboundDistribution",
+          "viewId": "GRInboundDistribution",
+          "viewLevel": 4
+        },
+        "TargetPurchaseMatScan": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "GRPurchaseMaterialScan",
+          "viewName": "GRPurchaseMaterialScan"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "managephysicalinventorycount.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    }
+  }
+}

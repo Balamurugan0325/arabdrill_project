@@ -1,0 +1,145 @@
+<mvc:View controllerName="managephysicalinventorycount.controller.StockView"
+          xmlns="sap.m"
+          xmlns:f="sap.ui.layout.form"
+          xmlns:mvc="sap.ui.core.mvc">
+
+          <Page id="idPage" title="Stock Availability Check" >
+            <content>
+               <VBox width="100%" justifyContent="Start" alignItems="Stretch" class="sapUiSmallMargin">
+                 <f:SimpleForm
+                    layout="ResponsiveGridLayout"
+                    editable="true"
+                    width="100%"
+                    maxContainerCols="1"
+                    backgroundDesign="Transparent"
+                    class="sapUiResponsiveMargin"
+                    labelSpanXL="4"
+                    labelSpanL="4"
+                    labelSpanM="4"
+                    labelSpanS="12"
+                    columnsXL="2"
+                    columnsL="2"
+                    columnsM="1"
+                    columnsS="1">
+
+                    <Label text="Material" />
+                    <Input id="MatId" width="10rem" showValueHelp="true" valueHelpRequest="onMaterialVH" liveChange="onMaterialLiveChange" />
+                    <Label text="Plant" />
+                    <Input id="PlantId" width="10rem" showValueHelp="true" valueHelpRequest="onPlantVH" liveChange="onPlantLiveChange" />
+                    <Button text="Fetch" press="toFetch" width="5rem" />
+
+                 </f:SimpleForm>
+
+                 <VBox id="idSDetails" width="100%" >
+                    <f:SimpleForm
+                        layout="ResponsiveGridLayout"
+                        editable="true"
+                        width="100%"
+                        maxContainerCols="1"
+                        backgroundDesign="Transparent"
+                        class="sapUiResponsiveMargin"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1"
+                        columnsS="1">
+
+                        <Label text="Material Desc" />
+                        <Text id="MDescId" />
+                        <Label text="Unit" />
+                        <Text id="UnitId" />
+                        <Label text="Plant Desc" />
+                        <Text id="PlDescId" />
+                        <Label text="Unrestricted Stock" />
+                        <Text id="CStockId" />
+                        <!-- <Label text="Quality Inspection" />
+                        <Text id="QInsId" />
+                        <Label text="Blocked Stock" />
+                        <Text id="BStockId" /> -->
+                        <Label text="In Transit" />
+                        <Text id="InTransId" />
+
+                    </f:SimpleForm>
+                    <Table
+                        id="Table"
+                        width="100%"
+                        inset="false"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        items="{path:'/ZI_SLOC_STOCK'}">
+
+                        <headerToolbar>
+                            <Toolbar>
+                                <Text id="StockCount" text="0 items shown"/>
+                                <ToolbarSpacer/>
+                            </Toolbar>
+                        </headerToolbar>
+
+                        <columns>
+                            <Column minScreenWidth="Phone">
+                                <Text text="St.Loc"/>
+                            </Column>
+
+                            <Column minScreenWidth="Phone" demandPopin="true">
+                                <Text text="Batch"/>
+                            </Column>
+
+                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                <Text text="St.Bin"/>
+                            </Column>
+
+                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                <Text text="Unres"/>
+                            </Column>
+
+                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                <Text text="Q.Ins"/>
+                            </Column>
+
+                            <Column minScreenWidth="Tablet" demandPopin="true">
+                                <Text text="Blocked"/>
+                            </Column>
+
+                            <!-- <Column minScreenWidth="Tablet" demandPopin="true">
+                                <Text text="In Transit"/>
+                            </Column> -->
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+
+                                <cells>
+                                    <Text text="{SLocDesc}"/>
+                                    <Text text="{Batch}"/>
+                                    <Text text="{StorageBin}"/>
+                                    <Text text="{CurrentStock}"/>
+                                    <Text 
+                                        text="{QualityInspection}"/>
+                                    <Text 
+                                        text="{BlockedStock}"/>
+                                    <!-- <Text 
+                                        text="{StockInTransit}"/> -->
+                                </cells>
+
+                            </ColumnListItem>
+                        </items>
+
+                    </Table>
+                 </VBox>
+                 
+               </VBox>
+            </content>
+            <footer>
+              <Bar>
+                <contentMiddle>
+                  <Button id="idBtnBack" text="Back" press="onBack" type="Back" />
+                  <Button id="idBtnReset" text="Reset" press="toReset" type="Ghost" />
+                </contentMiddle>
+              </Bar>
+            </footer>
+          </Page>
+          
+</mvc:View>

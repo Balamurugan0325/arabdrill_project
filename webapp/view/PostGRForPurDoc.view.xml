@@ -1,0 +1,100 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:l="sap.ui.layout"
+    controllerName="managephysicalinventorycount.controller.PostGRForPurDoc">
+
+    <m:Page title="Goods Receipt for Purchasing Document">
+        <m:content>
+            <l:VerticalLayout width="100%" style="padding-bottom: 80px;">
+                <m:VBox class="sapUiSmallMargin">
+
+                    <!-- INPUT -->
+                    <m:HBox alignItems="Center">
+                        <m:Label text="Document :" width="130px"/>
+                        <m:Input
+                            id="inptDoc"
+                            width="130px"
+                            liveChange="onDocLiveChange">
+                            <m:suggestionItems>
+                                <m:SuggestionItem
+                                    text="{MMIM_GR4PO_DL_SRV>PurchaseOrder}"
+                                    description="{MMIM_GR4PO_DL_SRV>SupplierName}" />
+                            </m:suggestionItems>
+                        </m:Input>
+                    </m:HBox>
+
+                    <!-- DETAIL BOX -->
+                    <m:VBox
+                        class="sapUiSmallMarginTop"
+                        visible="{header>/visible}">
+
+                        <m:HBox alignItems="Center">
+                            <m:Label text="Doc.Type :" width="130px"/>
+                            <m:Text text="{header>/PurchasingDocumentTypeName}"/>
+                        </m:HBox>
+
+                        <m:HBox alignItems="Center">
+                            <m:Label text="Sup.Name :" width="130px"/>
+                            <m:Text text="{header>/VendorName}"/>
+                        </m:HBox>
+
+                        <m:HBox alignItems="Center">
+                            <m:Label text="BOL :" width="130px"/>
+                            <m:Input value="{header>/BillOfLading}" width="130px"/>
+                        </m:HBox>
+
+                        <m:HBox alignItems="Center">
+                            <m:Label text="Note :" width="130px"/>
+                            <m:Input value="{header>/MaterialDocumentHeaderText}" width="130px"/>
+                        </m:HBox>
+
+                        <m:HBox alignItems="Center">
+                            <m:Label text="Del.Note :" width="130px"/>
+                            <m:Input value="{header>/DeliveryDocumentBySupplier}" width="130px"/>
+                        </m:HBox>
+
+                        <m:HBox alignItems="Center">
+                            <m:Label text="Doc.Date :" width="130px" required="true"/>
+                            <m:DatePicker
+                                value="{header>/DocumentDate}"
+                                displayFormat="dd-MM-yyyy"
+                                valueFormat="dd-MM-yyyy"
+                                width="130px"/>
+                        </m:HBox>
+
+                        <m:HBox alignItems="Center">
+                            <m:Label text="Post.Date :" width="130px" required="true"/>
+                            <m:DatePicker
+                                value="{header>/PostingDate}"
+                                displayFormat="dd-MM-yyyy"
+                                valueFormat="dd-MM-yyyy"
+                                width="130px"/>
+                        </m:HBox>
+
+                    </m:VBox>
+
+                </m:VBox>
+            </l:VerticalLayout>
+        </m:content>
+
+        <!-- Fixed Footer with Buttons -->
+        <m:footer>
+            <m:Toolbar>
+            <m:HBox justifyContent="Center" width="100%">
+                <m:ToolbarSpacer/>
+                <m:HBox>
+                    <m:Button text="Back" press="prePage"/>
+                    <!-- <m:Button
+                        text="Next"
+                        press="nxtPage"
+                        enabled="{= !${header>/hasError} }"/> -->
+                    <m:Button text="List" press="onList"/>
+                    <m:Button text="Scan" press="onScan"/>
+                </m:HBox>
+                </m:HBox>
+            </m:Toolbar>
+        </m:footer>
+
+    </m:Page>
+</mvc:View>

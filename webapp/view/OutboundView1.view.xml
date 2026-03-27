@@ -1,0 +1,107 @@
+<mvc:View
+    controllerName="managephysicalinventorycount.controller.OutboundView1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    displayBlock="true">
+
+    <Page id="pg1" title="GI Outbound Delivery" enableScrolling="true">
+        <content>
+
+            <VBox
+                width="100%"
+                justifyContent="Start"
+                alignItems="Stretch"
+                class="sapUiSmallMargin">
+
+                <f:SimpleForm
+                    layout="ResponsiveGridLayout"
+                    editable="true"
+                    width="100%"
+                    maxContainerCols="1"
+                    backgroundDesign="Transparent"
+                    class="sapUiResponsiveMargin"
+                    labelSpanXL="4"
+                    labelSpanL="4"
+                    labelSpanM="4"
+                    labelSpanS="12"
+                    columnsXL="2"
+                    columnsL="2"
+                    columnsM="1"
+                    columnsS="1">
+
+                    <Label text="Delivery" />
+                    <Input
+                        id="idDelivery"
+                        width="10rem"
+                        submit="onDeliveryEnter"
+                        liveChange="onDeliveryChange"
+                       >
+
+                        <!-- <suggestionItems>
+                            <SuggestionItem
+                                key="{ZSB_OUTBOUNDDELIVERY>OutboundDeliveryNumber}"
+                                text="{= ${ZSB_OUTBOUNDDELIVERY>OutboundDeliveryNumber} + ' - ' + ${ZSB_OUTBOUNDDELIVERY>Material} }" />
+                        </suggestionItems> -->
+                    </Input>
+                </f:SimpleForm>
+
+                <VBox id="idDetail" width="100%" visible="false">
+                    <f:SimpleForm 
+                        layout="ResponsiveGridLayout"
+                        editable="true"
+                        width="100%"
+                        maxContainerCols="1"
+                        backgroundDesign="Transparent"
+                        class="sapUiResponsiveMargin"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1"
+                        columnsS="1">
+
+                        <Label id="lblDelType" text="Delivery Type" />
+                        <Text id="idDelType" />
+
+                        <Label id="lblSales" text="Sales Organization" />
+                        <Text id="idSales" />
+
+                        <Label id="lblPostDate" text="Posting Date" />
+                        <DatePicker
+                            id="idPostDate"
+                            width="10rem"
+                            valueFormat="yyyy-MM-dd"
+                            displayFormat="dd-MM-yyyy"
+                            editable="true" />
+
+                        <Label id="lblCustomer" text="Customer" />
+                        <Text id="idCustomer" />
+
+                        <Label id="lblGMStatus" text="Goods Movement Status" />
+                        <Text id="idGMStatus" />
+
+                        <Label id="lblCreateBy" text="Created By" />
+                        <Text id="idCreateBy" />
+
+                        <Label id="lblCreateOn" text="Created On" />
+                        <Text id="idCreateOn" />
+                        
+
+                    </f:SimpleForm>
+                </VBox>
+            </VBox>
+        </content>
+
+        <footer>
+            <Bar>
+                <contentMiddle>
+                    <Button id="cBtn" text="Back" press="onCancel" class="sapUiTinyMarginEnd" type="Ghost" />
+                    <Button id="nBtn" text="Next" press="onNextPg" type="Ghost" />
+                </contentMiddle>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

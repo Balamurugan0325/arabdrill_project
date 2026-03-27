@@ -1,0 +1,54 @@
+<mvc:View controllerName="managephysicalinventorycount.controller.PhyInvDoc3"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="page4" title="Manage Physical Inventory Count">
+        <content>
+           <VBox justifyContent="Center" alignItems="Center" class="sapUiMediumMarginTop">
+
+             <VBox width="250px">
+               <HBox>
+                  <Label text="Item No :" class="sapUiTinyMarginTop" width="150px" />
+                  <Input id="idItem" width="100px" editable="false" />
+               </HBox>
+
+               <HBox class="sapUiSmallMarginTop">
+                  <Label text="Material :" class="sapUiTinyMarginTop" width="150px" />
+                  <Input id="idMat" width="100px" editable="false" />
+               </HBox>
+
+               <HBox class="sapUiSmallMarginTop">
+                  <Label text="Batch :" class="sapUiTinyMarginTop" width="150px" />
+                  <Input id="idBatch" width="100px" editable="false" />
+               </HBox>
+
+               <HBox class="sapUiSmallMarginTop">
+                  <Label text="Storage Bin :" class="sapUiTinyMarginTop" width="150px" />
+                  <Input id="idStore" width="100px" editable="false" />
+               </HBox>
+
+               <HBox class="sapUiSmallMarginTop">
+                 <Label text="Counted Qty in Entry :" class="sapUiTinyMarginTop" width="150px" />
+                 <Input id="idQty" width="100px" submit="onEntrySubmit" />
+               </HBox>
+
+               <HBox class="sapUiSmallMarginTop">
+                 <Label text="Counted Qty :" width="150px" />
+                 <Text id="idCountQty" />
+               </HBox>
+             </VBox>
+
+             <HBox class="sapUiLargeMarginTop">
+                <Button id="idNew" text="F2 NewIt" press="toNewItem" />
+                <Button id="idClr" text="F3 ClSum" press="toClr" class="sapUiTinyMarginBegin" />
+                <Button id="idSave" text="F11 Save" press="toSave" class="sapUiTinyMarginBegin" />
+                <Button id="idNxt" text=">" press="toNxt" class="sapUiTinyMarginBegin" />
+                <Button id="idBack" text="Back" press="toBack" class="sapUiTinyMarginBegin" visible="false"></Button>
+                <Button id="idMenu" text="Menu" press="toMenu" class="sapUiTinyMarginBegin" visible="false" />
+                <Button id="idPhyInvDoc" text="PhyInvDoc" press="toPhyInvDoc" class="sapUiTinyMarginBeginEnd" visible="false" />
+                <Button id="idNxtBtn" text=">" press="toNxtBtn" visible="false" />
+             </HBox>
+           </VBox>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,97 @@
+<mvc:View
+    controllerName="managephysicalinventorycount.controller.RESView1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    displayBlock="true">
+
+    <Page id="page1" title="GI Reservation" enableScrolling="true">
+        <content>
+
+            <VBox
+                width="100%"
+                justifyContent="Start"
+                alignItems="Stretch"
+                class="sapUiSmallMargin">
+
+                <f:SimpleForm
+                    layout="ResponsiveGridLayout"
+                    editable="true"
+                    width="100%"
+                    maxContainerCols="1"
+                    backgroundDesign="Transparent"
+                    class="sapUiResponsiveMargin"
+                    labelSpanXL="4"
+                    labelSpanL="4"
+                    labelSpanM="4"
+                    labelSpanS="12"
+                    columnsXL="2"
+                    columnsL="2"
+                    columnsM="1"
+                    columnsS="1">
+
+                    <Label text="Reservation" />
+                    <Input
+                        id="idRes"
+                        width="8rem"
+                        submit="onReservationEnter"
+                        liveChange="onReservationChange"
+                        >
+
+                        <!-- <suggestionItems>
+                            <SuggestionItem
+                                text="{= ${ZUI_RESERVATIONLIST>Reservation} + '  -  ' + ${ZUI_RESERVATIONLIST>Material} }" />
+                        </suggestionItems> -->
+                    </Input>
+                </f:SimpleForm>
+
+                <VBox id="idDetails" width="100%" visible="false">
+                    <f:SimpleForm 
+                        layout="ResponsiveGridLayout"
+                        editable="true"
+                        width="100%"
+                        maxContainerCols="1"
+                        backgroundDesign="Transparent"
+                        class="sapUiResponsiveMargin"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1"
+                        columnsS="1">
+
+                        <Label id="lblGMType" text="Goods Movement Type" />
+                        <Text id="idGMType" />
+
+                        <Label id="lblCost" text="Cost Center" />
+                        <Text id="idCost" />
+
+                        <Label id="lblOrder" text="Order ID" />
+                        <Text id="idOrder" />
+
+                        <Label id="lblNetwork" text="Network" />
+                        <Text id="idNetwork" />
+
+                        <Label id="lblCrBy" text="Created By" />
+                        <Text id="idCrBy" />
+
+                        <Label id="lblCrOn" text="Created On" />
+                        <Text id="idCrOn" />
+
+                    </f:SimpleForm>
+                </VBox>
+            </VBox>
+        </content>
+
+        <footer>
+            <Bar>
+                <contentMiddle>
+                    <Button id="Cancelbtn" text="Back" press="onCancel" class="sapUiTinyMarginEnd" type="Ghost" />
+                    <Button id="btnNext" text="Next" press="onNextPg" type="Ghost" />
+                </contentMiddle>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

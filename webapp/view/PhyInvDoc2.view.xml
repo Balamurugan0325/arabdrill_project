@@ -1,0 +1,122 @@
+<mvc:View xmlns:tnt="sap.tnt" controllerName="managephysicalinventorycount.controller.PhyInvDoc2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m">
+
+    <Page id="page3" title="Manage Physical Inventory Count">
+        <content>
+          <VBox
+                width="100%"
+                height="100%"
+                justifyContent="Start"
+                alignItems="Stretch"
+                class="sapUiSmallMargin">
+
+               <!-- <Label id="LblCount" text="0 items shown" /> -->
+
+                  <f:SimpleForm
+                    layout="ResponsiveGridLayout"
+                    editable="false"
+                    width="100%"
+                    maxContainerCols="1"
+                    backgroundDesign="Transparent"
+                    class="sapUiResponsiveMargin"
+                    labelSpanXL="4"
+                    labelSpanL="4"
+                    labelSpanM="4"
+                    labelSpanS="12"
+                    emptySpanXL="0"
+                    emptySpanL="0"
+                    emptySpanM="0"
+                    emptySpanS="0"
+                    columnsXL="2"
+                    columnsL="2"
+                    columnsM="1"
+                    columnsS="1">
+                 <!-- <Label text="Item No" />
+                 <Text id="InpItem" /> -->
+
+                 <Label text="PI Doc No" />
+                  <Text id="docId" />
+
+                 <Label text="Storage Bin" />
+                 <Text id="idStBin" />
+
+               
+                 <Label text="Material" />
+                 <HBox width="100%">
+                 <!-- <Input id="InpMat" width="100%" editable="false" /> -->
+                 <Input id="matInput" width="10rem"  submit="onSubmitMat" liveChange="onMatLiveChange" class="sapUiTinyMarginBegin" />
+                 </HBox>
+               
+                  <Label id="idBatch" text="Batch" />
+                  <HBox id="batchHBox" width="100%">
+                  <!-- <Input id="InpBatch" editable="false" width="100%" /> -->
+                  <Input id="batchInput" width="10rem" submit="onSubmitBatch" liveChange="onBatchLiveChange" class="sapUiTinyMarginBegin" />
+                  </HBox>
+
+               
+                 <!-- <Label id="idStBin" text="Storage Bin"/>
+                 <HBox id="binHBox" width="100%" >
+                 <Input id="InpBin" width="100%" editable="false" />
+                 <Input id="sbinInput" width="1rem" submit="onSubmitBin" liveChange="onBinLiveChange" class="sapUiTinyMarginBegin" />
+                 </HBox> -->
+
+                  <Label text="Material Desc" />
+                  <Text id="matDes" />
+
+                  <Label text="MPN" />
+                  <Text id="idMPN" />
+
+                </f:SimpleForm>
+
+               <VBox id="vboxQtySection" visible="false" width="100%">
+                 <f:SimpleForm
+                        layout="ResponsiveGridLayout"
+                        editable="false"
+                        width="100%"
+                        backgroundDesign="Transparent"
+                        maxContainerCols="1"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        emptySpanXL="0"
+                        emptySpanL="0"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1"
+                        columnsS="1">
+
+                  <Label text="Counted Qty in Entry" />
+                  <Input id="idQty" width="8rem" submit="onEntrySubmit" />
+
+                  <Label text="Counted Qty" />
+                  <Text id="idCountQty" />
+
+                  <Label text="Zero Count" class="sapUiTinyMarginTop" />
+                  <CheckBox id="idZeroCount" select="onZeroCountSelect"/>
+
+                  </f:SimpleForm>
+               </VBox>
+               
+          </VBox>
+        </content>
+        <footer>
+          <Bar>
+            <contentMiddle>
+                  <Button id="idNew" text="F2 Next" type="Ghost" press="toNewItem" />
+                  <Button id="idClr" text="F3 ClSum" type="Ghost" press="toClr" class="sapUiTinyMarginBegin" />
+                  <Button id="idSave" text="F11 Save" type="Ghost" press="onSave" class="sapUiTinyMarginBegin" />
+                  <Button id="idNxt" text="More" type="Emphasized" press="toNxt" class="sapUiTinyMarginBegin" />
+                  <Button id="idBack" text="F7 Back" type="Ghost" press="onBack" visible="false"></Button>
+                  <Button id="idMenu" text="Menu" type="Ghost" press="toMenu" class="sapUiTinyMarginBegin" visible="false" />
+                  <Button id="idList" text="F4 List" type="Ghost" press="onList" class="sapUiTinyMarginBeginEnd" visible="false" />
+                  <Button id="idNxtBtn" text="More" type="Emphasized" press="toNxtBtn" visible="false" />
+            </contentMiddle>
+          </Bar>
+        </footer>
+    </Page>
+</mvc:View>

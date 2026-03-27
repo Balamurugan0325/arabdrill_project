@@ -1,0 +1,21 @@
+<mvc:View controllerName="managephysicalinventorycount.controller.Menu"
+          xmlns:mvc="sap.ui.core.mvc"
+          xmlns="sap.m">
+          
+          <Page title="Barcode Applications">
+          
+            <content>
+               <VBox justifyContent="Center" alignItems="Center" class="sapUiMediumMarginTop">
+                 <VBox >
+                   <Button id="001" text="1 IM" width="250px" class="myButtonStyle" press="onNxtPage"></Button>
+                   <Button id="002" text="2 EWM" width="250px" class="myButtonStyle" press="onEWMPress"></Button>
+                 </VBox>
+                 <VBox class="sapUiMediumMarginTop">
+                    <Text text="Menu"/>
+                    <Input width="60px" class="sapUiSmallMarginTop" submit="onMenu" />
+                 </VBox>
+               </VBox>
+            </content>
+          </Page>
+          
+</mvc:View>

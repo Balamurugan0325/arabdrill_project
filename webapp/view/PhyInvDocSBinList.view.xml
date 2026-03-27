@@ -1,0 +1,75 @@
+<mvc:View controllerName="managephysicalinventorycount.controller.PhyInvDocSBinList"
+          xmlns:mvc="sap.ui.core.mvc"
+          xmlns="sap.m">
+
+    <Page id="idPage8" title="Manage Physical Inventory Count">
+
+        <content>
+            <VBox justifyContent="Center" alignItems="Center" class="sapUiMediumMarginTop">
+                <Table
+                    id="idTable"
+                    width="100%"
+                    inset="false"
+                    items="{itemsModel>/}"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    noDataText="No storage bins found">
+
+                    <headerToolbar>
+                        <Toolbar>
+                            <Text id="idCount" text="0 items shown"/>
+                            <ToolbarSpacer/>
+                            <Text id="docNo" text=""/>
+                        </Toolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Storage Bin"/>
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true">
+                            <Text text="Status"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem
+                            type="Navigation"
+                            press="onItemPress">
+                            <cells>
+                                <Text text="{itemsModel>StorageBin}"/>
+                                <ObjectStatus
+                                    text="{itemsModel>CountStatus}"
+                                    state="{itemsModel>StatusState}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+            </VBox>
+        </content>
+
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer/>
+                <Button
+                    text="Back"
+                    type="Back"
+                    press="onBack"/>
+                <Button
+                    text="Menu"
+                    type="Ghost"
+                    press="onMenu"/>
+                <Button
+                    text="Save"
+                    type="Emphasized"
+                    enabled="false"
+                    id="btnSave"
+                    press="onSave"/>
+                <ToolbarSpacer/>
+            </Toolbar>
+        </footer>
+
+    </Page>
+
+</mvc:View>

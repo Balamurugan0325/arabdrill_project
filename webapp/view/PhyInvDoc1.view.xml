@@ -1,0 +1,119 @@
+<mvc:View 
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:ndc="sap.ndc"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+    controllerName="managephysicalinventorycount.controller.PhyInvDoc1">
+
+    <Page id="page1" title="Physical Inventory Count">
+        <content>
+           <VBox
+                width="100%"
+                justifyContent="Start"
+                alignItems="Stretch"
+                class="sapUiSmallMargin">
+                    <f:SimpleForm
+                    layout="ResponsiveGridLayout"
+                    editable="true"
+                    width="100%"
+                    maxContainerCols="1"
+                    backgroundDesign="Transparent"
+                    class="sapUiResponsiveMargin"
+                    labelSpanXL="4"
+                    labelSpanL="4"
+                    labelSpanM="4"
+                    labelSpanS="12"
+                    columnsXL="2"
+                    columnsL="2"
+                    columnsM="1"
+                    columnsS="1">
+                        <Label text="Physical Inventory Doc" />
+                        <Input id="inpDoc" width="8rem" submit="onDocSubmit" liveChange="onDocChange" />
+                        <!-- <Button text="Go" press="onGoPress" /> -->
+                    
+
+                    
+                        <Label text="Fiscal Year" />
+                        <DatePicker id="inpYear" width="8rem" displayFormat="yyyy" valueFormat="yyyy" change="onYearChange" />
+                    
+                </f:SimpleForm>
+
+                <!-- <VBox height="280px" id="contentWrapper"> -->
+                    <VBox  visible="false" id="detailBox">
+
+                        <f:SimpleForm 
+                        layout="ResponsiveGridLayout"
+                        editable="true"
+                        width="100%"
+                        maxContainerCols="1"
+                        backgroundDesign="Transparent"
+                        class="sapUiResponsiveMargin"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1"
+                        columnsS="1">
+                            <Label text="Plant" />
+                            <Text id="Plant" />
+
+                            <Label text="Storage Location" />
+                            <Text id="Sloc" />
+
+
+                            <Label text="Planned Count Date" />
+                            <Text id="txtPlnDate" />
+
+                        <!-- <HBox>
+                            <Label text="Last Count Date :" class="sapUiTinyMarginTop" width="150px" />
+                            <Text id="txtLastCountDate" class="sapUiTinyMarginTop" width="130px" />
+                        </HBox> -->
+
+
+                    <!-- <VBox visible="false" id="idItem"> -->
+                        <!-- <HBox class="sapUiMediumMarginTop sapUiTinyMarginBegin"> -->
+                            <Label text="Count Date of Items" />
+                            <DatePicker id="idCountDate" width="8rem" displayFormat="dd-MM-yyyy" valueFormat="dd-MM-yyyy" />
+                        <!-- </HBox> -->
+                    <!-- </VBox> -->
+
+                    <!-- <HBox class="sapUiMediumMarginTop sapUiTinyMarginBegin" width="250px" visible="false" id="idCount"> -->
+                        <!-- <HBox> -->
+                            <Label text="Counted" />
+                            <Text id="Counted" />
+                        <!-- </HBox> -->
+
+                        <!-- <HBox class="sapUiTinyMarginBegin"> -->
+                            <Label text="Uncounted" />
+                            <Text id="unCounted" />
+                        <!-- </HBox> -->
+                    <!-- </HBox> -->
+                </f:SimpleForm>
+
+                </VBox>
+                
+            </VBox>
+        </content>
+        <footer>
+            <Bar>
+                <contentMiddle>
+                    <Button
+                        id="btn1"
+                        text="Back"
+                        press="prePage"
+                        type="Ghost" />
+
+                    <Button
+                        id="btn2"
+                        text="Next"
+                        press="nxtPage"
+                        class="sapUiTinyMarginBegin"
+                        type="Emphasized" />
+                </contentMiddle>
+            </Bar>
+        </footer>
+
+    </Page>
+</mvc:View>

@@ -1,0 +1,98 @@
+<mvc:View controllerName="managephysicalinventorycount.controller.SBinView"
+          xmlns="sap.m"
+          xmlns:f="sap.ui.layout.form"
+          xmlns:mvc="sap.ui.core.mvc">
+
+          <Page id="idPage" title="Storage Bin">
+             <content>
+               <VBox width="100%" justifyContent="Start" alignItems="Stretch" class="sapUiSmallMargin">
+                   <f:SimpleForm
+                    layout="ResponsiveGridLayout"
+                    editable="true"
+                    width="100%"
+                    maxContainerCols="1"
+                    backgroundDesign="Transparent"
+                    class="sapUiResponsiveMargin"
+                    labelSpanXL="4"
+                    labelSpanL="4"
+                    labelSpanM="4"
+                    labelSpanS="12"
+                    columnsXL="2"
+                    columnsL="2"
+                    columnsM="1"
+                    columnsS="1">
+
+                        <Label text="Plant" />
+                        <Input
+                            id="plantid"
+                            width="10rem"
+                            showValueHelp="true"
+                            valueHelpRequest="onPlantValueHelp"
+                            liveChange="onPlantLiveChange">
+                            <!-- <suggestionItems>
+                                <SuggestionItem
+                                    key="{ZSB_SBINALLOCATION>Plant}"
+                                    text="{ZSB_SBINALLOCATION>Plant}"
+                                    description="{ZSB_SBINALLOCATION>PlantName}" />
+                            </suggestionItems> -->
+                        </Input>
+
+                        <Label text="Plant Desc" />
+                        <Text id="idPlDesc" />
+
+                        <Label text="Storage Location" />
+                        <Input
+                            id="stlocid"
+                            width="10rem"
+                            showValueHelp="true"
+                            valueHelpRequest="onStLocValueHelp"
+                            liveChange="onStLocLiveChange">
+                            <!-- <suggestionItems>
+                                <SuggestionItem
+                                    key="{ZSB_SBINALLOCATION>StorageLocation}"
+                                    text="{ZSB_SBINALLOCATION>StorageLocation}"
+                                    description="{ZSB_SBINALLOCATION>StorageLocationName}" />
+                            </suggestionItems> -->
+                        </Input>
+
+                        <Label text="Storage Location Desc" />
+                        <Text id="idStlocDesc" />
+
+                        <Label text="Material" />
+                        <Input
+                            id="matid"
+                            width="10rem"
+                            showValueHelp="true"
+                            valueHelpRequest="onMaterialValueHelp"
+                            liveChange="onMaterialLiveChange">
+                            <!-- <suggestionItems>
+                                <SuggestionItem
+                                    key="{ZSB_SBINALLOCATION>Material}"
+                                    text="{ZSB_SBINALLOCATION>Material}"
+                                    description="{ZSB_SBINALLOCATION>MaterialName}" />
+                            </suggestionItems> -->
+                        </Input>
+
+                        <Label text="Material Desc" />
+                        <Text id="idMatDesc" />
+
+                        <Label text="Allocated Storage Bin"></Label>
+                        <Text id="idSBin" />
+                        
+                        <Label text="Storage Bin"></Label>
+                        <Input id="inpSBin" width="10rem"></Input>
+                    
+                </f:SimpleForm>
+               </VBox>
+             </content>
+             <footer>
+                <Bar>
+                    <contentMiddle>
+                        <Button id="idBack" text="Back" press="onBack" class="sapUiTinyMarginEnd" type="Ghost" />
+                        <Button id="idReset" text="Reset" press="onReset" class="sapUiTinyMarginEnd" type="Ghost" />
+                        <Button id="idSavebtn" text="Save" press="onSave" type="Ghost" />
+                    </contentMiddle>
+                </Bar>
+             </footer>
+          </Page>
+</mvc:View>

@@ -1,0 +1,196 @@
+<mvc:View
+  controllerName="managephysicalinventorycount.controller.GRDistribution"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Page
+    title="GR for Purchasing Document"
+    backgroundDesign="Transparent"
+    showFooter="true">
+
+    <content>
+      <VBox class="sapUiSmallMargin">
+
+        <!-- ================= HEADER (COMPACT – NO OBJECTHEADER) ================= -->
+
+        <HBox>
+          <Label text="Purchase Document :" width="150px"/>
+          <Text text="{distribution>/header/InboundDelivery}"/>
+        </HBox>
+
+        <HBox>
+          <Label text="Item No :" width="150px"/>
+          <Text text="{distribution>/header/DeliveryDocumentItem}"/>
+        </HBox>
+
+        <HBox>
+          <Label text="Material :" width="150px"/>
+          <Text text="{distribution>/header/Material}"/>
+        </HBox>
+
+        <Text
+          text="{distribution>/header/MaterialName}"
+          class="sapUiTinyMarginTop"/>
+
+        <HBox class="sapUiTinyMarginTop">
+          <Label text="Total Qty :" width="150px"/>
+          <Text text="{distribution>/header/TotalQty}"/>
+        </HBox>
+
+        <!-- ================= SPLIT LIST ================= -->
+
+        <List
+          backgroundDesign="Transparent"
+          items="{distribution>/splits}"
+          class="sapUiSmallMarginTop"
+          inset="false">
+
+          <CustomListItem
+            type="Inactive"
+            class="sapUiNoContentPadding">
+
+            <VBox class="sapUiSmallMargin">
+              <HBox justifyContent="SpaceBetween" alignItems="Center">
+                <Title
+                  text="{
+                    path: 'distribution>',
+                    formatter: '.formatSplitTitle'
+                  }"
+                  level="H4"/>
+
+                <Button
+                  icon="sap-icon://decline"
+                  text="Remove"
+                  type="Transparent"
+                  tooltip="Remove Split"
+                  visible="{= ${distribution>/splits}.length > 1 }"
+                  press="onRemoveSplit"/>
+              </HBox>
+
+              <HBox class="sapUiTinyMarginTop">
+                <VBox width="48%">
+                  <Label text="Quantity"/>
+                  <Input
+                    type="Number"
+                    value="{distribution>Quantity}"
+                    liveChange="onQtyChange"/>
+                </VBox>
+              </HBox>
+
+              <!-- Row 1 -->
+              <HBox justifyContent="SpaceBetween">
+                <VBox width="48%">
+                  <Label text="Storage Location"/>
+                  <Input
+                    value="{
+                      parts: [
+                        { path: 'distribution>StorageLocation' },
+                        { path: 'distribution>StorageLocationName' }
+                      ],
+                      formatter: '.formatStorLoc'
+                    }"
+                    showValueHelp="true"
+                    valueHelpRequest="onStorageLocVH"/>
+                </VBox>
+
+                
+              </HBox>
+
+              <!-- Row 2 -->
+              <HBox justifyContent="SpaceBetween" class="sapUiTinyMarginTop">
+                <VBox width="48%">
+                  <Label text="Stock Type"/>
+                            <Input
+                                value="{distribution>StockTypeName}"
+                                showValueHelp="true"
+                                valueHelpRequest="onStockTypeValueHelp"
+                                editable="true"/>
+                </VBox>
+
+                <VBox width="48%">
+                  <Label text="Supplier"/>
+                  <Input
+                    value="{distribution>/header/VendorName}"
+                    editable="false"/>
+                </VBox>
+              </HBox>
+              <HBox justifyContent="SpaceBetween" 
+                    class="sapUiTinyMarginTop"
+                    visible="{= ${distribution>/itemIsBatchManaged} === true }">
+                  <VBox width="48%">
+                      <Label text="Batch"/>
+                      <Input
+                          value="{distribution>Batch}"
+                          showValueHelp="true"
+                          valueHelpRequest="onBatchVH"
+                          change="onBatchChange"/>
+
+                      <Button
+                          text="Auto Create"
+                          type="Transparent"
+                          class="sapUiTinyMarginBegin"
+                          press="onBatchAutoCreate"/>
+                  </VBox>
+                  
+                  <VBox width="48%">
+                      <Label text="Supplier Batch"/>
+                      <Input
+                          value="{distribution>SupplierBatch}"
+                          showValueHelp="true"
+                          valueHelpRequest="onSupplierBatchVH"/>
+                  </VBox>
+              </HBox>
+              <!-- Row 4: Production Date & Shelf Life - CONDITIONAL BASED ON ITEM -->
+             <HBox justifyContent="SpaceBetween" 
+                class="sapUiTinyMarginTop"
+                visible="{= ${distribution>/itemIsBatchManaged} === true }">
+                <VBox width="48%">
+                    <Label text="Production Date" required="true"/>
+                    <DatePicker
+                        value="{
+                            path: 'distribution>ManufactureDate',
+                            type: 'sap.ui.model.type.Date',
+                            formatOptions: { pattern: 'yyyy-MM-dd' }
+                        }"
+                        change="onProductionDateChange"/>
+                </VBox>
+
+                <VBox width="48%">
+                    <Label text="Shelf Life Exp. Date"/>
+                    <DatePicker
+                        value="{
+                            path: 'distribution>ShelfLifeExpirationDate',
+                            type: 'sap.ui.model.type.Date',
+                            formatOptions: { pattern: 'yyyy-MM-dd' }
+                        }"
+                        editable="false"/>
+                </VBox>
+              </HBox>
+            </VBox>
+          </CustomListItem>
+        </List>
+
+      </VBox>
+    </content>
+
+    <!-- ================= FIXED FOOTER BAR ================= -->
+    <footer>
+      <OverflowToolbar>
+        <ToolbarSpacer/>
+        <HBox >
+          <Button
+          icon="sap-icon://add"
+          text="Add Split"
+          type="Emphasized"
+          press="onAddRow"/>
+          <Button
+            text="Back to Item"
+            icon="sap-icon://nav-back"
+            press="onBack"/>
+        </HBox>
+      </OverflowToolbar>
+    </footer>
+
+  </Page>
+</mvc:View>

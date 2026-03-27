@@ -1,0 +1,29 @@
+<mvc:View controllerName="managephysicalinventorycount.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m">
+    <Page id="page" title="IM">
+        <content>
+            <VBox justifyContent="Center" alignItems="Center">
+                <VBox class="sapUiMediumMargin">
+                  <!-- <Button id="F1" text="F1 Logof" width="250px" class="myButtonStyle" press="nxtPage"></Button> -->
+                  <Button id="1" text="01 GR for Inbound Delivery" width="250px" class="myButtonStyle" press="nxtPage"></Button>
+                  <Button id="02" text="02 GR for Purchase Order" width="250px" class="myButtonStyle" press="nxtPage"></Button>
+                  <Button id="03" text="03 GI - Outbound Delivery" width="250px" class="myButtonStyle" press="nxtPage"></Button>
+                  <Button  id="04" text="04 GI - Reservation" width="250px" class="myButtonStyle" press="nxtPage"></Button>
+                  <Button  id="05" text="05 Count Physical Inventory" width="250px" class="myButtonStyle" press="nxtPage"></Button>
+                  <Button  id="06" text="06 Storage Bin" width="250px" class="myButtonStyle" press="nxtPage"></Button>
+                  <Button  id="07" text="07 Stock Availability Check" width="250px" class="myButtonStyle" press="nxtPage"></Button>
+                  <HBox class="sapUiMediumMargin">
+                    <VBox >
+                    <Text text="Menu"/>
+                    <Input width="60px" class="sapUiSmallMarginTop" submit="onMenuEnter" />
+                    </VBox>
+                    <VBox class="sapUiMediumMarginTop">
+                      <Button id="idMenu" text="Back" width="100px" press="onBack" class="sapUiMediumMarginBegin"></Button>
+                    </VBox>
+                  </HBox>
+                </VBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

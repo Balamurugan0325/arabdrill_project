@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View
+    controllerName="managephysicalinventorycount.controller.GRInboundItemList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <m:Page
+        title="Item List"
+        showNavButton="true"
+        navButtonPress="onBack">
+
+        <m:content>
+            <m:Table
+                id="itemTable"
+                items="{gr2Items>/items}"
+                mode="SingleSelectMaster"
+                itemPress="onItemPress">
+
+                <m:columns>
+                    <m:Column>
+                        <m:Text text="Item"/>
+                    </m:Column>
+                    <m:Column>
+                        <m:Text text="Mat."/>
+                    </m:Column>
+                    <!-- <m:Column>
+                        <m:Text text="Batch No."/>
+                    </m:Column> -->
+                    <m:Column >
+                        <m:Text text="Open Qty"/>
+                    </m:Column>
+                    <m:Column >
+                        <m:Text text="Rec. Qty"/>
+                    </m:Column>
+                    <m:Column >
+                        <m:Text text="Scan?"/>
+                    </m:Column>
+                    <m:Column>
+                        <m:Text text="Batch?"/>
+                    </m:Column>
+                </m:columns>
+
+                <m:items>
+                    <m:ColumnListItem
+                        type="Navigation"
+                        press="onItemPress">
+                        <m:cells>
+                            <m:Text text="{
+                                parts: [
+                                    { path: 'gr2Items>Item' },
+                                    { path: 'gr2Items>BatchItem' }
+                                ],
+                                formatter: '.formatItemDisplay'
+                               }"
+                            />
+                            <m:Text text="{gr2Items>Material}"/>
+                            <!-- <m:Text text="{gr2Items>BatchDisplay}"/> -->
+                            <m:Text text="{gr2Items>OpenQuantity}"/>
+                            <m:Text text="{gr2Items>ReceivingQuantity}"/>
+                            <m:Text text="{
+                                path: 'gr2Items>ScanIndicator',
+                                formatter: '.formatBoolean'
+                            }"/>
+                            <m:Text text="{
+                                path: 'gr2Items>BatchManaged',
+                                formatter: '.formatBoolean'
+                            }"/>
+                        </m:cells>
+                    </m:ColumnListItem>
+                </m:items>
+
+            </m:Table>
+        </m:content>
+
+        <m:footer>
+            <m:Toolbar>
+                <m:ToolbarSpacer/>
+                <m:Button text="Back" press="onBack"/>
+                <m:Button
+                    text="Post GR"
+                    type="Emphasized"
+                    press="onPost"/>
+                <m:ToolbarSpacer/>
+            </m:Toolbar>
+        </m:footer>
+
+    </m:Page>
+</mvc:View>

@@ -1,0 +1,43 @@
+<mvc:View
+  controllerName="managephysicalinventorycount.controller.GRInboundMaterialScan"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:m="sap.m"
+  xmlns:l="sap.ui.layout"
+  xmlns:core="sap.ui.core">
+
+  <m:Page title="Goods Receipt for Inbound Delivery">
+
+    <m:content>
+      <l:VerticalLayout width="100%" style="padding-bottom: 80px;">
+         <m:VBox class="sapUiSmallMargin">
+            <m:HBox class="sapUiTinyMarginTop">
+              <m:Label text="Inbound Delivery: " width="150px"/>
+              <m:Text text="{GR_HEADER_CTX>/InboundDlv}" />
+            </m:HBox>
+            <m:HBox class="sapUiTinyMarginTop">
+              <m:Label text="Purchase Order :" width="150px"/>
+              <m:Text text="{item>/PurchaseOrder}" />
+            </m:HBox>
+            <m:HBox>
+              <m:Label text="Material :" width="150px" class="sapUiTinyMarginTop"/>
+              <m:Input
+                id="inpMaterialScan"
+                width="150px"
+                placeholder="Scan Material"
+                liveChange="onMaterialLiveChange"/>
+            </m:HBox>
+         </m:VBox>
+      </l:VerticalLayout>
+    </m:content>
+
+    <m:footer>
+      <m:Toolbar>
+        <m:ToolbarSpacer/>
+        <m:Button text="Back" press="onBack"/>
+        <m:Button text="Next" type="Emphasized" iconFirst="false" press="onNext"/>
+        <m:ToolbarSpacer/>
+      </m:Toolbar>
+    </m:footer>
+
+  </m:Page>
+</mvc:View>

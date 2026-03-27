@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: managephysicalinventorycount
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+        backend:
+          - path: /sap
+            url: https://d10https100.dest
+            destination: D10HTTPS100
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            authenticationType: NoAuthentication
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/MMIM_GR4PO_DL_SRV/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            authenticationType: NoAuthentication
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/MMIM_MATERIAL_DATA_SRV/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            authenticationType: NoAuthentication
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/ZSB_OUTBOUNDDELIVERY/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            authenticationType: NoAuthentication
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/ZUI_RESERVATIONLIST/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            authenticationType: NoAuthentication
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/ZSB_SBINALLOCATION/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            authenticationType: NoAuthentication
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/ZUI_PHYSICALINVENTORY/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            authenticationType: NoAuthentication
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/ZSB_IM_APPACCESS/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/ZSB_GRINBOUND/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/ZSB_STOCK_AVAIL/
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        flp:
+          theme: sap_horizon

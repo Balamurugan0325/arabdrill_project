@@ -1,0 +1,125 @@
+<mvc:View
+    controllerName="managephysicalinventorycount.controller.OutboundView2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form">
+
+    <Page id="pg2" title="GI Outbound Delivery" enableScrolling="true">
+        <content>
+
+            <VBox
+                width="100%"
+                height="100%"
+                justifyContent="Start"
+                alignItems="Stretch"
+                class="sapUiSmallMargin">
+
+                <Label id="devNo" wrapping="true" class="sapUiTinyMarginBottom" />
+                <Label id="idDevCount" text="0/0 Items Shown" class="sapUiTinyMarginBottom" />
+
+                <f:SimpleForm
+                    layout="ResponsiveGridLayout"
+                    editable="false"
+                    width="100%"
+                    maxContainerCols="1"
+                    backgroundDesign="Transparent"
+                    class="sapUiResponsiveMargin"
+                    labelSpanXL="4"
+                    labelSpanL="4"
+                    labelSpanM="4"
+                    labelSpanS="12"
+                    emptySpanXL="0"
+                    emptySpanL="0"
+                    emptySpanM="0"
+                    emptySpanS="0"
+                    columnsXL="2"
+                    columnsL="2"
+                    columnsM="1"
+                    columnsS="1">
+
+                    <Label text="Item No" />
+                    <Text id="itemId" />
+
+                    <Label text="Material" />
+                    <HBox width="100%">
+                        <Input id="matInp" editable="false" width="100%" />
+                        <Input id="iMat" width="1rem" submit="onMaterialEnter" liveChange="onMaterialLiveChange" class="sapUiTinyMarginBegin" />
+                    </HBox>
+
+                    <!-- <HBox id="boxBatch" width="100%" visible="false"> -->
+                        <Label id="lblBatch" text="Batch" />
+                        <HBox id="boxBatch" width="100%">
+                            <Input id="batchInp" editable="false" width="100%" />
+                            <Input id="ibatch" width="1rem" submit="onBatchEnter" liveChange="onBatchLiveChange" class="sapUiTinyMarginBegin" />
+                        </HBox>
+                    <!-- </HBox> -->
+
+                    <Label text="Material Desc" />
+                    <Text id="desMat" wrapping="true" />
+
+                </f:SimpleForm>
+
+                <VBox
+                    id="boxDetails"
+                    visible="false"
+                    width="100%"
+                    class="sapUiTinyMarginTop">
+
+                    <f:SimpleForm
+                        layout="ResponsiveGridLayout"
+                        editable="false"
+                        width="100%"
+                        backgroundDesign="Transparent"
+                        maxContainerCols="1"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        emptySpanXL="0"
+                        emptySpanL="0"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1"
+                        columnsS="1">
+
+                        <Label text="Plant" />
+                        <Text id="idPlant" wrapping="true" />
+
+                        <Label text="Storage Location" />
+                        <Text id="idStloc" wrapping="true" />
+
+                        <Label text="Movement Type" />
+                        <Text id="idMtype" wrapping="true" />
+
+                        <Label text="Delivery Qty" />
+                        <Text id="idDQty" />
+
+                        <!-- <Label text="Issued Qty" />
+                        <Text id="idIQty" /> -->
+
+                        <Label text="Pick Qty" />
+                        <HBox width="100%">
+                            <Input id="idPQty" width="100%" />
+                            <Text id="idPUnit" width="3rem" class="sapUiTinyMarginBegin sapUiTinyMarginTop" />
+                        </HBox>
+
+                    </f:SimpleForm>
+                </VBox>
+
+            </VBox>
+        </content>
+        <footer>
+         <Bar>
+            <contentMiddle>
+               <Button id="idBtnCncl" text="Back" press="onCancel" class="sapUiTinyMarginEnd" type="Ghost" />
+               <Button id="idBtnList" text="List" press="onList" class="sapUiTinyMarginEnd" type="Ghost" />
+               <Button id="idBtnNxt" text="Next" press="onNextItem" class="sapUiTinyMarginEnd" type="Ghost" />
+               <Button id="idBtnSave" text="Save" press="onSave" class="sapUiTinyMarginEnd" type="Ghost" />
+               <Button id="idBtnPost" text="Post" press="onPost" type="Ghost" />
+            </contentMiddle>
+         </Bar>
+       </footer>
+    </Page>
+</mvc:View>

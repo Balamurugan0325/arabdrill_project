@@ -1,0 +1,144 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: managephysicalinventorycount
+type: application
+framework:
+  name: SAPUI5
+  version: 1.108.45
+  libraries:
+    - name: sap.m
+    - name: sap.ui.core
+    - name: sap.ushell
+    - name: themelib_sap_horizon
+server:
+  customMiddleware:
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        flp:
+          theme: sap_horizon
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false
+        backend:
+          - path: /sap
+            url: https://d10https100.dest
+            destination: D10HTTPS100
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            authenticationType: NoAuthentication
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/MMIM_GR4PO_DL_SRV/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            authenticationType: NoAuthentication
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/MMIM_MATERIAL_DATA_SRV/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            authenticationType: NoAuthentication
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/ZSB_OUTBOUNDDELIVERY/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            authenticationType: NoAuthentication
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/ZUI_RESERVATIONLIST/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            authenticationType: NoAuthentication
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/ZSB_SBINALLOCATION/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            authenticationType: NoAuthentication
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/ZUI_PHYSICALINVENTORY/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            authenticationType: NoAuthentication
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/ZSB_IM_APPACCESS/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/ZSB_GRINBOUND/
+          - url: http://vhaoyd10ci.sap.arabdrill.com:44300
+            client: '100'
+            destination: D10HTTPS100
+            path: /sap/opu/odata/sap/ZSB_STOCK_AVAIL/
+    - name: sap-fe-mockserver
+      beforeMiddleware: csp
+      configuration:
+        mountPath: /
+        services:
+          - urlPath: /sap/opu/odata/sap/UI_PI_MANAGE_COUNT_V2
+            metadataPath: ./webapp/localService/mainService/metadata.xml
+            mockdataPath: ./webapp/localService/mainService/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/MMIM_GR4PO_DL_SRV
+            metadataPath: ./webapp/localService/MMIM_GR4PO_DL_SRV/metadata.xml
+            mockdataPath: ./webapp/localService/MMIM_GR4PO_DL_SRV/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/MMIM_MATERIAL_DATA_SRV
+            metadataPath: ./webapp/localService/MMIM_MATERIAL_DATA_SRV/metadata.xml
+            mockdataPath: ./webapp/localService/MMIM_MATERIAL_DATA_SRV/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/ZSB_OUTBOUNDDELIVERY
+            metadataPath: ./webapp/localService/ZSB_OUTBOUNDDELIVERY/metadata.xml
+            mockdataPath: ./webapp/localService/ZSB_OUTBOUNDDELIVERY/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/ZUI_RESERVATIONLIST
+            metadataPath: ./webapp/localService/ZUI_RESERVATIONLIST/metadata.xml
+            mockdataPath: ./webapp/localService/ZUI_RESERVATIONLIST/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/ZSB_SBINALLOCATION
+            metadataPath: ./webapp/localService/ZSB_SBINALLOCATION/metadata.xml
+            mockdataPath: ./webapp/localService/ZSB_SBINALLOCATION/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/ZUI_PHYSICALINVENTORY
+            metadataPath: ./webapp/localService/ZUI_PHYSICALINVENTORY/metadata.xml
+            mockdataPath: ./webapp/localService/ZUI_PHYSICALINVENTORY/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/ZSB_IM_APPACCESS
+            metadataPath: ./webapp/localService/ZSB_IM_APPACCESS/metadata.xml
+            mockdataPath: ./webapp/localService/ZSB_IM_APPACCESS/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/ZSB_GRINBOUND
+            metadataPath: ./webapp/localService/ZSB_GRINBOUND/metadata.xml
+            mockdataPath: ./webapp/localService/ZSB_GRINBOUND/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/ZSB_STOCK_AVAIL
+            metadataPath: ./webapp/localService/ZSB_STOCK_AVAIL/metadata.xml
+            mockdataPath: ./webapp/localService/ZSB_STOCK_AVAIL/data
+            generateMockData: true
+        annotations:
+          - localPath: ./webapp/localService/mainService/UI_PI_MANAGE_COUNT_V2_VAN.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='UI_PI_MANAGE_COUNT_V2_VAN',Version='0001')/$value/
+          - localPath: ./webapp/localService/MMIM_GR4PO_DL_SRV/MMIM_GR4PO_DL_ANNO_MDL.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='MMIM_GR4PO_DL_ANNO_MDL',Version='0001')/$value/
+          - localPath: ./webapp/localService/MMIM_GR4PO_DL_SRV/LO_VCHCLF_ANNO_MDL.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='LO_VCHCLF_ANNO_MDL',Version='0001')/$value/
+          - localPath: ./webapp/localService/MMIM_MATERIAL_DATA_SRV/MMIM_MATERIAL_DATA_ANNO_MDL.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='MMIM_MATERIAL_DATA_ANNO_MDL',Version='0001')/$value/
+          - localPath: ./webapp/localService/ZSB_OUTBOUNDDELIVERY/ZSB_OUTBOUNDDELIVERY_VAN.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZSB_OUTBOUNDDELIVERY_VAN',Version='0001')/$value/
+          - localPath: ./webapp/localService/ZUI_RESERVATIONLIST/ZUI_RESERVATIONLIST_VAN.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZUI_RESERVATIONLIST_VAN',Version='0001')/$value/
+          - localPath: ./webapp/localService/ZSB_SBINALLOCATION/ZSB_SBINALLOCATION_VAN.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZSB_SBINALLOCATION_VAN',Version='0001')/$value/
+          - localPath: ./webapp/localService/ZUI_PHYSICALINVENTORY/ZUI_PHYSICALINVENTORY_VAN.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZUI_PHYSICALINVENTORY_VAN',Version='0001')/$value/
+          - localPath: ./webapp/localService/ZSB_GRINBOUND/ZSB_GRINBOUND_VAN.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZSB_GRINBOUND_VAN',Version='0001')/$value/
+          - localPath: ./webapp/localService/ZSB_STOCK_AVAIL/ZSB_STOCK_AVAIL_VAN.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZSB_STOCK_AVAIL_VAN',Version='0001')/$value/

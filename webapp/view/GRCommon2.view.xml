@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View
+  controllerName="managephysicalinventorycount.controller.GRCommon2"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:m="sap.m"
+  xmlns:l="sap.ui.layout"
+  xmlns:core="sap.ui.core">
+
+  <m:Page title="Goods Receipt for Inbound Delivery">
+
+    <m:content>
+      <l:VerticalLayout width="100%" class="sapUiContentPadding">
+        <m:VBox class="sapUiSmallMargin">
+
+          <m:HBox>
+            <m:Label text="Inbound Delivery :" width="150px"/>
+            <m:Text text="{GR_HEADER_CTX>/InboundDlv}"/>
+          </m:HBox>
+
+          <m:HBox class="sapUiTinyMarginTop">
+            <m:Label text="Item No :" width="150px"/>
+            <m:Text text="{item>/Item}"/>
+          </m:HBox>
+
+          <m:HBox class="sapUiTinyMarginTop">
+            <m:Label text="Purchase Order :" width="150px"/>
+            <m:Text text="{item>/PurchaseOrder}"/>
+          </m:HBox>
+
+          <m:HBox class="sapUiTinyMarginTop">
+            <m:Label text="PO Item :" width="150px"/>
+            <m:Text text="{item>/PurchaseItem}"/>
+          </m:HBox>
+
+          <m:Text
+            text="{= ${ui>/index} + 1 } of {ui>/total}"
+            class="sapUiTinyMarginTop"/>
+
+          <m:HBox class="sapUiTinyMarginTop">
+            <m:Label text="Material :" width="150px"/>
+            <m:Text text="{item>/Material}"/>
+          </m:HBox>
+
+          <m:Text text="{item>/MaterialName}" class="sapUiTinyMarginTop"/>
+
+          <m:VBox visible="{ui>/showDetails}" class="sapUiSmallMarginTop">
+
+            <m:HBox class="sapUiTinyMarginTop">
+              <m:Label text="PO Quantity :" width="150px"/>
+              <m:Text text="{item>/OrderQuantity} {item>/Unit}"/>
+            </m:HBox>
+
+            <m:HBox>
+              <m:Label text="Delivery Quantity :" width="150px"/>
+              <m:Text text="{item>/DeliveryQuantity} {item>/Unit}"/>
+            </m:HBox>
+
+            <m:HBox class="sapUiTinyMarginTop">
+              <m:Label text="Plant :" width="150px"/>
+              <m:Text text="{item>/PlantName} ({item>/Plant})"/>
+            </m:HBox>
+
+            <m:HBox
+              class="sapUiTinyMarginTop"
+              visible="{= !!${item>/Supplier} }">
+              <m:Label text="Supplier :" width="150px"/>
+              <m:Text text="{item>/SupplierName} ({item>/Supplier})"/>
+            </m:HBox>
+
+            <!-- Distributed state — show split summary + link -->
+            <m:VBox
+              visible="{= ${item>/IsBatchManaged} === true &amp;&amp; ${ui>/isDistributed} === true }"
+              class="sapUiSmallMarginTop">
+
+              <m:MessageStrip
+                type="Success"
+                showIcon="true"
+                showCloseButton="false"
+                text="{= '\u2713 Item is distributed into ' + ${item>/SplitCount} + ' split(s). Receiving qty: ' + ${item>/ReceivingQuantity} + ' ' + ${item>/Unit} }"/>
+
+              <m:HBox class="sapUiTinyMarginTop" alignItems="Center">
+                <m:Link
+                  id="lnkViewSplits"
+                  text="View / Edit Splits"
+                  press="onViewDistribution"
+                  emphasized="true"/>
+              </m:HBox>
+
+            </m:VBox>
+
+        
+            <m:VBox
+              visible="{= ${item>/IsBatchManaged} === true &amp;&amp; ${ui>/isDistributed} !== true &amp;&amp; !${item>/Batch} }"
+              class="sapUiSmallMarginTop">
+
+            
+            </m:VBox>
+
+            <!-- PartialIndicator warning: batch already partially processed -->
+            <m:VBox
+              visible="{= ${item>/IsBatchManaged} === true &amp;&amp; ${item>/PartialIndicator} === true }"
+              class="sapUiSmallMarginTop">
+
+            
+
+            </m:VBox>
+
+            <m:HBox justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
+
+              <m:VBox width="48%">
+                <m:Label text="Open Qty"/>
+                <m:HBox alignItems="Center">
+                  <m:Input
+                    id="inpOpenQty"
+                    value="{item>/Openquantity}"
+                    type="Number"
+                    width="100px"
+                    editable="false"/>
+                  <m:Text text="{item>/Unit}" class="sapUiTinyMarginBegin"/>
+                </m:HBox>
+              </m:VBox>
+
+              <!-- Receiving Qty — always shown unless item is distributed (qty controlled by splits) -->
+              <m:VBox
+                width="48%"
+                visible="{= !${ui>/isDistributed} }">
+                <m:Label text="Receiving Quantity"/>
+                <m:HBox alignItems="Center">
+                  <m:Input
+                    id="inpReceivingQty"
+                    value="{item>/ReceivingQuantity}"
+                    type="Number"
+                    width="100px"
+                    editable="{= !${ui>/isDistributed} }"
+                    liveChange="onReceivingQuantityChange"/>
+                  <m:Text text="{item>/Unit}" class="sapUiTinyMarginBegin"/>
+                </m:HBox>
+              </m:VBox>
+
+            </m:HBox>
+
+            <!-- Non-distributed fields: Storage Location, Batch, Dates etc. -->
+            <!-- Always shown when not distributed                           -->
+            <m:VBox
+              visible="{= ${ui>/isDistributed} !== true }"
+              class="sapUiTinyMarginTop">
+
+              <!-- Storage Location — always shown -->
+              <m:VBox width="96%">
+                <m:Label text="Storage Location"/>
+                <m:Input
+                  editable="true"
+                  value="{item>/StorageLocationText}"
+                  showValueHelp="true"
+                  valueHelpRequest="onStorageLocationVH"/>
+              </m:VBox>
+
+              <!-- Storage Bin — read-only, shown only when value exists -->
+              <m:VBox
+                visible="{= !!${item>/StorageBin} }"
+                class="sapUiTinyMarginTop"
+                width="48%">
+                <m:Label text="Storage Bin"/>
+                <m:Input value="{item>/StorageBin}" editable="false"/>
+              </m:VBox>
+
+              <!-- Batch fields — shown for ALL batch-managed items         -->
+              <!-- editable/AutoCreate governed by isBatchFieldsLocked:     -->
+              <!--   false (normal)          → editable, button shown       -->
+              <!--   true  (PartialIndicator) → read-only, button hidden    -->
+              <m:VBox
+                visible="{= ${item>/IsBatchManaged} === true }"
+                class="sapUiTinyMarginTop">
+
+                <!-- Production Date + Expiry Date -->
+                <m:HBox justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
+
+                  <m:VBox width="48%">
+                    <m:Label text="Date of Manufacture"/>
+                    <m:DatePicker
+                      id="dpProductionDate"
+                      value="{ path:'item>/ProductionDate', type:'sap.ui.model.type.Date', formatOptions:{ pattern:'dd/MM/yyyy' } }"
+                      displayFormat="dd-MM-yyyy"
+                      valueFormat="dd-MM-yyyy"
+                      width="100%"
+                      editable="{= !${ui>/isDistributed} &amp;&amp; !${ui>/isBatchFieldsLocked} }"
+                      change="onProductionDateChange"/>
+                  </m:VBox>
+
+                  <m:VBox width="48%">
+                    <m:Label text="Shelf Life Expiry"/>
+                    <m:DatePicker
+                      id="dpExpiryDate"
+                      value="{ path:'item>/ExpiryDate', type:'sap.ui.model.type.Date', formatOptions:{ pattern:'dd/MM/yyyy' } }"
+                      displayFormat="dd-MM-yyyy"
+                      valueFormat="dd-MM-yyyy"
+                      width="100%"
+                      editable="false"
+                      change="onExpiryDateChange"/>
+                  </m:VBox>
+
+                </m:HBox>
+
+                <!-- Batch + Supplier Batch -->
+                <m:HBox justifyContent="SpaceBetween">
+
+                  <m:VBox width="55%">
+                    <m:Label text="Batch"/>
+                    <m:Input
+                      id="inpBatchField"
+                      value="{item>/Batch}"
+                      editable="{= !${ui>/isDistributed} &amp;&amp; !${ui>/isBatchFieldsLocked} }"
+                      width="100%"
+                      placeholder="Select / Enter"
+                      showValueHelp="{= !${ui>/isBatchFieldsLocked} }"
+                      valueHelpRequest="onBatchVH"/>
+                  </m:VBox>
+
+                  <m:VBox width="42%">
+                    <m:Label text="Supplier Batch"/>
+                    <m:Input
+                      value="{item>/SupplierBatch}"
+                      editable="{= !${ui>/isBatchFieldsLocked} }"
+                      showValueHelp="{= !${ui>/isBatchFieldsLocked} }"
+                      valueHelpRequest="onSupplierBatchVH"/>
+                  </m:VBox>
+
+                </m:HBox>
+
+                <!-- Auto Create Batch button:                                  -->
+                <!--   hidden when distributed OR when batch fields are locked  -->
+                <m:HBox class="sapUiSmallMarginTop"
+                  visible="{= !${ui>/isDistributed} &amp;&amp; !${ui>/isBatchFieldsLocked} }">
+                  <m:Button
+                    text="Auto Create"
+                    type="Emphasized"
+                    
+                    press="onAutoCreateBatch"/>
+                </m:HBox>
+
+              </m:VBox>
+
+            </m:VBox>
+          </m:VBox>
+
+        </m:VBox>
+      </l:VerticalLayout>
+    </m:content>
+
+    <m:footer>
+      <m:Toolbar>
+        <m:ToolbarSpacer/>
+        <m:Button text="Back"  press="onBack"/>
+        <m:Button text="List"  press="onList"/>
+        <m:Button text="Save"  press="onSave"/>
+        <m:Button
+          text="Post"
+          type="Emphasized"
+          press="onPost"/>
+        <m:Button
+          text="{= ${ui>/isDistributed} ? 'Splits' : '+Dist' }"
+          type="{= ${ui>/isDistributed} ? 'Emphasized' : 'Default' }"
+          press="onDistribution"
+          enabled="{= ${item>/IsBatchManaged} === true
+                      &amp;&amp; ${ui>/splitAllowed} === true
+                      &amp;&amp; !(!!${item>/Batch} &amp;&amp; ${ui>/isDistributed} !== true) }"/>
+        <m:Button text="Next"  press="onNext"/>
+        <m:ToolbarSpacer/>
+      </m:Toolbar>
+    </m:footer>
+
+  </m:Page>
+</mvc:View>

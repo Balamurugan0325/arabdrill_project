@@ -1,0 +1,95 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="inboundHelpDialog"
+        title="Select:Inbound Delivery Document"
+        contentWidth="90%"
+        contentHeight="70%"
+        draggable="true"
+        resizable="true">
+
+        <!-- FILTER AREA -->
+        <VBox class="sapUiSmallMargin">
+            <HBox justifyContent="Start" alignItems="Center" wrap="true" class="sapUiSmallMarginBottom">
+                
+                <!-- Purchase Order -->
+                <HBox alignItems="Center" class="sapUiSmallMarginEnd">
+                    <Label text="Delivery" labelFor="fhInboundDelivery" width="120px"/>
+                    <Input id="fhInboundDelivery"
+                        placeholder="Enter Delivery Doc"
+                        liveChange=".onInboundHelpLiveChange"
+                        width="150px" />
+                </HBox>
+
+                <!-- Supplier Name -->
+                <HBox alignItems="Center" class="sapUiSmallMarginEnd">
+                    <Label text="Supplier Name" labelFor="fhSupplier" width="120px"/>
+                    <Input id="fhSupplier"
+                        placeholder="Enter Supplier Name"
+                        liveChange=".onInboundHelpLiveChange"
+                        width="150px" />
+                </HBox>
+
+                <!-- Material -->
+                <HBox alignItems="Center">
+                    <Label text="Purchasing Document" labelFor="fhMaterial" width="120px"/>
+                    <Input id="fhPurOrder"
+                        placeholder="Enter PD"
+                        liveChange=".onInboundHelpLiveChange"
+                        width="150px" />
+                </HBox>
+
+            </HBox>
+        </VBox>
+
+        <!-- TABLE -->
+        <Table id="inboundHelpTable"
+            growing="true"
+            growingScrollToLoad="true"
+            mode="None"
+            itemPress=".onInboundHelpConfirm"
+            items="{MMIM_GR4PO_DL_SRV>/HMmimGr4inbdelSet}">
+            
+            <columns>
+                <Column><Text text="Delivery"/></Column>
+                <Column><Text text="Inbound Delivery Item"/></Column>
+                <Column><Text text="External Delivery ID"/></Column>
+                <Column><Text text="Material Short Text"/></Column>
+                <Column><Text text="Supplier"/></Column>
+                <Column><Text text="Supplier Name"/></Column>
+                <Column><Text text="City"/></Column>
+                <Column><Text text="Purchasing Document"/></Column>
+                <Column><Text text="Purchasing Document Item type"/></Column>
+                <Column><Text text="Shipping Point"/></Column>
+                <Column><Text text="Shipping Point Name"/></Column>
+                <Column><Text text="Plant"/></Column>
+                <Column><Text text="Plant Name"/></Column>
+            </columns>
+
+            <items>
+                <ColumnListItem type="Active">
+                    <cells>
+                        <Text text="{MMIM_GR4PO_DL_SRV>DeliveryDocument}" />
+                        <Text text="{MMIM_GR4PO_DL_SRV>DeliveryDocumentItem}" />
+                        <Text text="{MMIM_GR4PO_DL_SRV>DeliveryDocumentBySupplier}" />
+                        <Text text="{MMIM_GR4PO_DL_SRV>DeliveryDocumentItemText}" />
+                        <Text text="{MMIM_GR4PO_DL_SRV>Supplier}" />
+                        <Text text="{MMIM_GR4PO_DL_SRV>SupplierName}" />
+                        <Text text="{MMIM_GR4PO_DL_SRV>SupplierCityName}" />
+                        <Text text="{MMIM_GR4PO_DL_SRV>PurchaseOrder}" />
+                        <Text text="{MMIM_GR4PO_DL_SRV>PurchaseOrderItem}" />
+                        <Text text="{MMIM_GR4PO_DL_SRV>ShippingPoint}" />
+                        <Text text="{MMIM_GR4PO_DL_SRV>ShippingPointName}" />
+                        <Text text="{MMIM_GR4PO_DL_SRV>Plant}" />
+                        <Text text="{MMIM_GR4PO_DL_SRV>PlantName}" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+        <endButton>
+            <Button text="Cancel" press=".onInboundHelpCancel"/>
+        </endButton>
+
+    </Dialog>
+</core:FragmentDefinition>
